@@ -12,11 +12,12 @@ import java.util.*;
 /** Conciliación y aplicación explícita de pagos EXP usando las tablas escolares existentes. */
 public final class InterfaseBcm {
     private InterfaseBcm() { }
+    private static final String SQL_ALUMNO = "SELECT NOMCOM,APATE,AMATE,NOMA FROM tesalum WHERE MAT=?";
     /** Configuración confirmada por la cajera; los códigos EFE/CCT se mapean al catálogo escolar. */
     public record Configuracion(String cia, String banco, String cuenta, String efectivo, String cct, String usuario) { }
     /** Diagnóstico con instantáneas que permiten detectar cambios antes de aplicar. */
     public record Revision(Movimiento movimiento, String estado, String detalle,
-                           Map<String, String> referencia, Map<String, String> cargo) {
+                           Map<String, String> referencia, Map<String, String> cargo, String alumno) {
         /** Indica si el movimiento pasó las validaciones para ser aplicado. */
         public boolean listo() { return estado.equals("LISTO"); }
     }
@@ -46,27 +47,35 @@ public final class InterfaseBcm {
     static List<Revision> revisar(Connection con, Configuracion cfg, List<Movimiento> movimientos) throws Exception {
         validarConfiguracion(con, cfg);
         List<Revision> resultado = new ArrayList<>();
+        Map<String, String> nombres = new HashMap<>();
         Map<String, Long> repeticiones = movimientos.stream().collect(java.util.stream.Collectors.groupingBy(Movimiento::clave, java.util.stream.Collectors.counting()));
         for (Movimiento m : movimientos) {
-            if (repeticiones.get(m.clave()) > 1) resultado.add(rechazo(m, "Guía/fecha repetida dentro del archivo."));
+            String sinPrefijo = m.referencia().startsWith("0") ? m.referencia().substring(1) : m.referencia();
+            var refs = filas(con, "SELECT * FROM tesrefb WHERE CIA=? AND (REFB=? OR REFB=?)", cfg.cia(), m.referencia(), sinPrefijo);
+            Map<String, String> ref = refs.size() == 1 ? refs.getFirst() : Map.of();
+            String mat = ref.getOrDefault("MAT", "");
+            if (!mat.isBlank() && !nombres.containsKey(mat)) {
+                var alumnos = filas(con, SQL_ALUMNO, mat);
+                nombres.put(mat, alumnos.size() == 1 ? nombreAlumno(alumnos.getFirst()) : "");
+            }
+            String alumno = nombres.getOrDefault(mat, "");
+            if (repeticiones.get(m.clave()) > 1) resultado.add(rechazo(m, "Guía/fecha repetida dentro del archivo.", alumno));
             else {
-                try { resultado.add(revisarUno(con, cfg, m)); }
-                catch (IllegalArgumentException ex) { resultado.add(rechazo(m, ex.getMessage())); }
+                try { resultado.add(revisarUno(con, cfg, m, ref, alumno)); }
+                catch (IllegalArgumentException ex) { resultado.add(rechazo(m, ex.getMessage(), alumno)); }
             }
         }
         Map<String, Long> cargos = resultado.stream().filter(Revision::listo).collect(java.util.stream.Collectors.groupingBy(
                 r -> identidad(r.cargo()), java.util.stream.Collectors.counting()));
         return resultado.stream().map(r -> r.listo() && cargos.get(identidad(r.cargo())) > 1
-                ? rechazo(r.movimiento(), "Hay varios movimientos para el mismo cargo; requieren conciliación manual.") : r).toList();
+                ? rechazo(r.movimiento(), "Hay varios movimientos para el mismo cargo; requieren conciliación manual.", r.alumno()) : r).toList();
     }
 
-    private static Revision revisarUno(Connection con, Configuracion cfg, Movimiento m) throws SQLException {
+    private static Revision revisarUno(Connection con, Configuracion cfg, Movimiento m,
+                                       Map<String, String> ref, String alumno) throws SQLException {
         String forma = forma(cfg, m);
         exigir(!forma.isBlank(), "Configure la equivalencia de la forma " + m.forma() + ".");
-        String sinPrefijo = m.referencia().startsWith("0") ? m.referencia().substring(1) : m.referencia();
-        var refs = filas(con, "SELECT * FROM tesrefb WHERE CIA=? AND (REFB=? OR REFB=?)", cfg.cia(), m.referencia(), sinPrefijo);
-        exigir(refs.size() == 1, "Referencia inexistente o ambigua en tesrefb.");
-        Map<String, String> ref = refs.get(0);
+        exigir(!ref.isEmpty(), "Referencia inexistente o ambigua en tesrefb.");
         var cargos = filas(con, "SELECT * FROM tescalu WHERE CIA=? AND CC=? AND CESC=? AND MAT=? AND IDCPT=?",
                 cfg.cia(), ref.get("CC"), ref.get("CESC"), ref.get("MAT"), ref.get("IDCPT"));
         exigir(cargos.size() == 1, "Cargo inexistente o duplicado.");
@@ -85,7 +94,7 @@ public final class InterfaseBcm {
                     && dinero(recibos.get(0), "IPAGMN").compareTo(m.importe()) == 0
                     && dinero(c, "IPENMN").signum() == 0 && ref.get("SREF").equals("P"),
                     "La guía tiene registros parciales o inconsistentes; revisar antes de continuar.");
-            return new Revision(m, "YA REGISTRADO", "Recibo " + p.get("NREC"), ref, c);
+            return new Revision(m, "YA REGISTRADO", "Recibo " + p.get("NREC"), ref, c, alumno);
         }
         exigir(c.get("MCAN").isEmpty() && ref.get("SREF").isEmpty(), "Cargo cancelado o referencia ya procesada.");
         exigir(c.get("CMON").equals("MXP") && dinero(c, "TCAMB").compareTo(BigDecimal.ONE) == 0,
@@ -97,7 +106,7 @@ public final class InterfaseBcm {
         var anteriores = filas(con, "SELECT NREC FROM tesralu WHERE CIA=? AND CC=? AND CESC=? AND MAT=? AND IDCPT=? AND COALESCE(MCAN,'')=''",
                 cfg.cia(), c.get("CC"), c.get("CESC"), c.get("MAT"), c.get("IDCPT"));
         exigir(anteriores.isEmpty(), "El cargo tiene un recibo previo; posible registro incompleto.");
-        return new Revision(m, "LISTO", c.get("MAT") + " / " + c.get("NCPTO"), ref, c);
+        return new Revision(m, "LISTO", c.get("MAT") + " / " + c.get("NCPTO"), ref, c, alumno);
     }
 
     static void validarImporteFecha(Movimiento m, Map<String, String> ref, Map<String, String> c) {
@@ -173,10 +182,9 @@ public final class InterfaseBcm {
         nrec = new BigDecimal(nrec).max(new BigDecimal(otro)).toPlainString();
         String trec = c.get("TCONT").equals("P") ? "RP" : "RO";
         Map<String, Object> recibo = copiar(c, "CIA,CC,SECC,CESC,MAT,TALU,GRADO,GRUPO,IDCPT,NCPTO,TCPTO,DCPTO,TCONT,CUNIMN,CANT,IMPMN,TDSC,PDSC,IDSCMN,TBECA,CBECA,PBEC,IBECMN");
-        var alumnos = filas(con, "SELECT NOMCOM,APATE,AMATE,NOMA FROM tesalum WHERE MAT=?", c.get("MAT"));
+        var alumnos = filas(con, SQL_ALUMNO, c.get("MAT"));
         exigir(alumnos.size() == 1, "Alumno inexistente o duplicado.");
-        var a = alumnos.get(0);
-        String nombre = a.get("NOMCOM").isBlank() ? (a.get("APATE") + " " + a.get("AMATE") + " " + a.get("NOMA")).trim() : a.get("NOMCOM");
+        String nombre = nombreAlumno(alumnos.getFirst());
         BigDecimal recargo = m.importe().subtract(dinero(c, "IMPTMN"));
         recibo.putAll(comunes(cfg, ncaj, nrec, trec, m));
         recibo.put("NOMALU", nombre); recibo.put("NFAC", 0); recibo.put("TFAC", ""); recibo.put("FFAC", null);
@@ -223,7 +231,14 @@ public final class InterfaseBcm {
     private static String forma(Configuracion cfg, Movimiento m) {
         return switch (m.forma()) { case "EFE" -> cfg.efectivo(); case "CCT" -> cfg.cct(); default -> ""; };
     }
-    private static Revision rechazo(Movimiento m, String detalle) { return new Revision(m, "REVISAR", detalle, Map.of(), Map.of()); }
+    private static Revision rechazo(Movimiento m, String detalle, String alumno) {
+        return new Revision(m, "REVISAR", detalle, Map.of(), Map.of(), alumno);
+    }
+    private static String nombreAlumno(Map<String, String> alumno) {
+        return alumno.get("NOMCOM").isBlank()
+                ? (alumno.get("APATE") + " " + alumno.get("AMATE") + " " + alumno.get("NOMA")).trim()
+                : alumno.get("NOMCOM");
+    }
     private static String identidad(Map<String, String> c) { return c.get("CIA") + "/" + c.get("CC") + "/" + c.get("CESC") + "/" + c.get("MAT") + "/" + c.get("IDCPT"); }
     private static void exigir(boolean cumple, String mensaje) { if (!cumple) throw new IllegalArgumentException(mensaje); }
     private static BigDecimal dinero(Map<String, String> fila, String campo) {

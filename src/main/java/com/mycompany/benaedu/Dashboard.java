@@ -534,7 +534,8 @@ public String getUsuarioCodigo() {
 
         // Acciones de Utilerías (Nuevas)
         iProcRef.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Procesa_Referencias_Bancarias(), "Procesa Referencias Bancarias BCM"));
-        iIntBcm.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Interfase_Bancaria_BCM(getUsuarioCodigo()), "Interfase Bancaria BCM"));
+        iIntBcm.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Interfase_Bancaria_BCM(
+                getUsuarioCodigo(), this::initContent), "Interfase Bancaria BCM"));
         iIntFel.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.FEL(), "Interfase Factura FEL"));
         iIntFelGlobal.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.FEL_Global(), "Interfase Factura Global FEL"));
         configurarMenuArbol(btnEscolar, menuEscolar);

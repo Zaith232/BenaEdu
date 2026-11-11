@@ -13,6 +13,10 @@ import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.StringJoiner;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -42,6 +46,39 @@ public class FEL extends javax.swing.JPanel {
         initComponents();
         iniciarComponentesPropios();
         EstiloContenido.aplicar(this);
+    }
+
+    private static Set<Integer> consultarFolios(Connection con, String cia, String serie) throws SQLException {
+        Set<Integer> folios = new HashSet<>();
+        String sql = "SELECT DISTINCT NFAC FROM tesralu WHERE CIA = ? AND TFAC = ? AND NFAC > 0";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, cia);
+            ps.setString(2, serie);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    folios.add(rs.getInt(1));
+                }
+            }
+        }
+        return folios;
+    }
+
+    private static int siguienteFolio(Set<Integer> folios, int desde) {
+        while (folios.contains(desde)) {
+            desde++;
+        }
+        return desde;
+    }
+
+    private static void bloquearFolios(Connection con, String cia, String serie) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("SELECT GET_LOCK(?, 10)")) {
+            ps.setString(1, "benaedu.fel." + cia + "." + serie);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next() || rs.getInt(1) != 1) {
+                    throw new SQLException("La numeración FEL está ocupada. Intente de nuevo.");
+                }
+            }
+        }
     }
 
     private void iniciarComponentesPropios() {
@@ -243,24 +280,30 @@ public class FEL extends javax.swing.JPanel {
         JTextField txtNumFactura = new JTextField();
         txtNumFactura.setBounds(325, 20, 80, 25);
 
-        // Obtener siguiente folio fiscal automático desde MAX(NFAC)+1 de tesralu
-        try {
-            ConDB db = new ConDB();
-            Connection con = db.Conectar();
-            if (con != null) {
-                PreparedStatement psFol = con.prepareStatement("SELECT COALESCE(MAX(CAST(NFAC AS UNSIGNED)), 0) + 1 AS FOLIO FROM tesralu");
-                ResultSet rsFol = psFol.executeQuery();
-                if (rsFol.next()) {
-                    txtNumFactura.setText(rsFol.getString("FOLIO"));
-                }
-                rsFol.close();
-                psFol.close();
-                db.Cerrar();
-            }
-        } catch (Exception ex) {
-        }
-
         JComboBox<String> cmbSerieFactura = new JComboBox<>(new String[]{"FE"});
+        Runnable cargarFolio = () -> {
+            txtNumFactura.setText("");
+            txtNumFactura.putClientProperty("folioSugerido", null);
+            String cia = (String) cmbCia.getSelectedItem();
+            String serie = (String) cmbSerieFactura.getSelectedItem();
+            if (cia == null || serie == null) {
+                return;
+            }
+            try (Connection con = new ConDB().Conectar()) {
+                if (con != null) {
+                    Set<Integer> folios = consultarFolios(con, cia, serie);
+                    String sugerido = String.valueOf(siguienteFolio(folios, folios.size() + 1));
+                    txtNumFactura.setText(sugerido);
+                    txtNumFactura.putClientProperty("folioSugerido", sugerido);
+                }
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(this, "Error al consultar el folio FEL: " + ex.getMessage(),
+                        "Error FEL", JOptionPane.ERROR_MESSAGE);
+            }
+        };
+        cmbCia.addActionListener(e -> cargarFolio.run());
+        cmbSerieFactura.addActionListener(e -> cargarFolio.run());
+        cargarFolio.run();
         cmbSerieFactura.setBounds(410, 20, 60, 25);
         pnlFactura.add(txtNumFactura);
         pnlFactura.add(cmbSerieFactura);
@@ -530,6 +573,16 @@ public class FEL extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(this, "Especifique el número de factura inicial.", "Atención", JOptionPane.WARNING_MESSAGE);
                 return;
             }
+            int folioInicial;
+            try {
+                folioInicial = Integer.parseInt(numFacturaStr);
+                if (folioInicial <= 0) {
+                    throw new NumberFormatException();
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Especifique un número de factura válido.", "Atención", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
             int confirm = JOptionPane.showConfirmDialog(this,
                     "¿Desea generar los archivos TXT de Facturación Electrónica (FEL) para los " + itemsCount + " recibos seleccionados por un monto de $" + txtTotDinero.getText() + "?",
@@ -547,7 +600,6 @@ public class FEL extends javax.swing.JPanel {
             String cia = cmbCia.getSelectedItem() != null ? cmbCia.getSelectedItem().toString() : "12";
             String serie = cmbSerieFactura.getSelectedItem() != null ? cmbSerieFactura.getSelectedItem().toString() : "FE";
             String metodoPagoFallback = cmbMetodo.getSelectedItem() != null ? cmbMetodo.getSelectedItem().toString() : "PUE";
-            int folio = Integer.parseInt(numFacturaStr);
 
             String felDir = "C:\\FEL";
             try {
@@ -555,11 +607,15 @@ public class FEL extends javax.swing.JPanel {
             } catch (Exception ex) {
             }
 
-            try {
-                ConDB db = new ConDB();
-                Connection con = db.Conectar();
-
+            try (Connection con = new ConDB().Conectar()) {
                 if (con != null) {
+                    bloquearFolios(con, cia, serie);
+                    Set<Integer> folios = consultarFolios(con, cia, serie);
+                    boolean automatico = numFacturaStr.equals(txtNumFactura.getClientProperty("folioSugerido"));
+                    if (!automatico && folios.contains(folioInicial)) {
+                        throw new SQLException("El folio " + serie + " " + folioInicial + " ya está registrado.");
+                    }
+                    int folio = automatico ? siguienteFolio(folios, folios.size() + 1) : folioInicial;
                     // 1. Cargar Parámetros del Emisor (tmcias) y Configuración FEL (tgpram)
                     String rfcEmisor = "VIEG89081886A";
                     String cpEmisor = "75760";
@@ -609,6 +665,7 @@ public class FEL extends javax.swing.JPanel {
                     con.setAutoCommit(false); // Transacción SQL sobre tesralu
 
                     int foliosUsados = 0;
+                    StringJoiner numerosFactura = new StringJoiner(", ");
                     for (int r = 0; r < modRecibos.getRowCount(); r++) {
                         Boolean marcado = (Boolean) modRecibos.getValueAt(r, 0);
                         if (marcado == null || !marcado) {
@@ -681,7 +738,7 @@ public class FEL extends javax.swing.JPanel {
                                 } else if ("SEC".equals(secc)) {
                                     nivelEdu = "Secundaria";
                                 } else if ("BAC".equals(secc)) {
-                                    nivelEdu = "Bachillerato";
+                                    nivelEdu = "Bachillerato o su equivalente";
                                 } else {
                                     nivelEdu = secc;
                                 }
@@ -792,19 +849,18 @@ public class FEL extends javax.swing.JPanel {
                         psUpdRec.executeUpdate();
                         psUpdRec.close();
 
-                        folio++;
+                        numerosFactura.add(String.valueOf(folio));
+                        folios.add(folio);
+                        folio = siguienteFolio(folios, folio + 1);
                         foliosUsados++;
                     }
 
                     con.commit();
-                    db.Cerrar();
-
-                    txtNumFactura.setText(String.valueOf(folio));
-
-                    String rango = foliosUsados == 1
-                            ? String.valueOf(folio - 1)
-                            : (String.valueOf(folio - foliosUsados) + " - " + String.valueOf(folio - 1));
-                    JOptionPane.showMessageDialog(this, "Se generaron " + foliosUsados + " archivo(s) TXT de FEL en:\n" + felDir + "\n\nFacturas " + serie + " " + rango + " registradas con éxito.", "FEL Exitoso", JOptionPane.INFORMATION_MESSAGE);
+                    con.close();
+                    String sugerido = String.valueOf(siguienteFolio(folios, folios.size() + 1));
+                    txtNumFactura.setText(sugerido);
+                    txtNumFactura.putClientProperty("folioSugerido", sugerido);
+                    JOptionPane.showMessageDialog(this, "Se generaron " + foliosUsados + " archivo(s) TXT de FEL en:\n" + felDir + "\n\nFacturas " + serie + " " + numerosFactura + " registradas con éxito.", "FEL Exitoso", JOptionPane.INFORMATION_MESSAGE);
 
                     btnFiltra.doClick(); // Recargar lista
                 }

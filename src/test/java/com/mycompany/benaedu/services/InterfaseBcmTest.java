@@ -20,12 +20,14 @@ public final class InterfaseBcmTest {
         Base b = new Base(); var con = b.conexion();
         var revision = InterfaseBcm.revisar(con, CFG, List.of(NORMAL));
         exigir(revision.get(0).listo() && b.escrituras == 0, "Revisión no debe escribir");
+        exigir(revision.get(0).alumno().equals("ALUMNO FICTICIO"), "Alumno de la referencia");
         var resultado = InterfaseBcm.aplicar(con, CFG, List.of(NORMAL), revision);
         exigir(resultado.aplicados() == 1 && resultado.incidencia().isEmpty(), "Pago normal");
         exigir(b.pagos.size() == 1 && b.recibos.size() == 1 && b.cargo.get("IPENMN").equals("0"), "Registro integral");
         exigir(!b.tablas && !b.folio && b.ref.get("SREF").equals("P"), "Bloqueos liberados y referencia pagada");
         var repetido = InterfaseBcm.revisar(con, CFG, List.of(NORMAL));
         exigir(repetido.get(0).estado().equals("YA REGISTRADO"), "Reimportación detectada");
+        exigir(repetido.get(0).alumno().equals("ALUMNO FICTICIO"), "Alumno de pago registrado");
         InterfaseBcm.aplicar(con, CFG, List.of(NORMAL), repetido);
         exigir(b.pagos.size() == 1 && b.recibos.size() == 1, "No duplicar pagos");
 
@@ -42,7 +44,8 @@ public final class InterfaseBcmTest {
         invalido.cargo.put("IPAGMN", "10");
         exigir(!InterfaseBcm.revisar(invalido.conexion(), CFG, List.of(NORMAL)).get(0).listo(), "No aplicar abonos");
         invalido.cargo.put("IPAGMN", "0"); invalido.ref.put("IMPMN", "2000");
-        exigir(!InterfaseBcm.revisar(invalido.conexion(), CFG, List.of(NORMAL)).get(0).listo(), "Importe distinto");
+        var diferencia = InterfaseBcm.revisar(invalido.conexion(), CFG, List.of(NORMAL)).getFirst();
+        exigir(!diferencia.listo() && diferencia.alumno().equals("ALUMNO FICTICIO"), "Alumno visible al revisar importe distinto");
         invalido.ref.put("IMPMN", "1993"); invalido.ref.put("FREF", "2026-10-09");
         exigir(!InterfaseBcm.revisar(invalido.conexion(), CFG, List.of(NORMAL)).get(0).listo(), "Fuera de vigencia");
 

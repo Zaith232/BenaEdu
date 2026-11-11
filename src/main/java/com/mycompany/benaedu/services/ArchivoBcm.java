@@ -21,8 +21,30 @@ public final class ArchivoBcm {
 
     /** Lee archivos EXP de tamaño acotado, sin descartar campos ni registros inválidos. */
     public static List<Movimiento> leer(Path archivo) throws java.io.IOException {
+        return leer(archivo, false);
+    }
+
+    /** Lee el EXP continuo o exige un movimiento por renglón. */
+    public static List<Movimiento> leer(Path archivo, boolean porRenglones) throws java.io.IOException {
         if (Files.size(archivo) > 10_000_000) throw new IllegalArgumentException("El archivo supera 10 MB.");
-        return interpretar(Files.readString(archivo, StandardCharsets.ISO_8859_1));
+        String contenido = Files.readString(archivo, StandardCharsets.ISO_8859_1);
+        if (!porRenglones) return interpretar(contenido);
+
+        List<Movimiento> movimientos = new ArrayList<>();
+        for (String linea : contenido.lines().filter(renglon -> !renglon.isBlank()).toList()) {
+            int numero = movimientos.size() + 1;
+            try {
+                List<Movimiento> leidos = interpretar(linea);
+                if (leidos.size() != 1) throw new IllegalArgumentException("Se requiere un movimiento por renglón.");
+                Movimiento m = leidos.getFirst();
+                movimientos.add(new Movimiento(numero, m.fecha(), m.forma(), m.guia(), m.referencia(),
+                        m.descripcion(), m.importe()));
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalArgumentException("Renglón de movimiento " + numero + ": " + ex.getMessage(), ex);
+            }
+        }
+        if (movimientos.isEmpty()) throw new IllegalArgumentException("El archivo está vacío.");
+        return List.copyOf(movimientos);
     }
 
     /** Interpreta fecha|forma|guía|referencia|descripción|importe, también si hay saltos entre registros. */

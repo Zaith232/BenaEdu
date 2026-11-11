@@ -1,6 +1,7 @@
 package com.mycompany.benaedu.services;
 
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 
@@ -15,6 +16,19 @@ public final class ArchivoBcmTest {
         exigir(movimientos.get(0).fecha().equals(LocalDate.of(2026, 5, 8)), "Fecha abreviada incorrecta");
         exigir(movimientos.get(0).referencia().startsWith("0"), "Se perdió el cero inicial");
         exigir(movimientos.get(0).importe().equals(new BigDecimal("1993.50")), "Se alteraron centavos");
+        Path porRenglones = Files.createTempFile("bcm-renglones", ".exp");
+        try {
+            Files.writeString(porRenglones, fila.substring(0, fila.length() - 1)
+                    + "\r\n" + fila.replace("|123|", "|124|"));
+            exigir(ArchivoBcm.leer(porRenglones, true).equals(movimientos), "Lectura por renglones incorrecta");
+            Files.writeString(porRenglones, fila + fila);
+            try {
+                ArchivoBcm.leer(porRenglones, true);
+                throw new AssertionError("Aceptó dos movimientos en el mismo renglón");
+            } catch (IllegalArgumentException esperado) { }
+        } finally {
+            Files.deleteIfExists(porRenglones);
+        }
         for (String texto : new String[]{"", "80526|EFE|123", fila.replace("80526", "310226"), fila.replace("1993.50", "-1"),
                 fila.replace("1993.50", "1.234"), fila.replace("1993.50", "texto"), fila.replace("|123|", "|0|"), fila + "otro"}) {
             try { ArchivoBcm.interpretar(texto); throw new AssertionError("Aceptó archivo inválido"); } catch (IllegalArgumentException esperado) { }

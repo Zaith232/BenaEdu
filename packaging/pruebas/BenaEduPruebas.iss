@@ -1,7 +1,7 @@
 #define ProductName "BenaEdu Pruebas"
-#define ProductVersion "1.0.11"
+#define ProductVersion "1.0.12"
 #define AppId "{{B9F10B7C-81DB-4A2E-9CC0-9A346F04ED23}"
-#define PayloadRoot "..\..\target\paquete-pruebas-1.0.11"
+#define PayloadRoot "..\..\target\paquete-pruebas-1.0.12"
 
 [Setup]
 AppId={#AppId}
@@ -11,7 +11,7 @@ AppPublisher=Unidad Escolar Benavente
 DefaultDirName={autopf}\BenaEdu Pruebas
 DefaultGroupName=BenaEdu Pruebas
 OutputDir=..\..\instaladores-pruebas
-OutputBaseFilename=BenaEdu-Pruebas-1.0.11-con-base
+OutputBaseFilename=BenaEdu-Pruebas-1.0.12-con-base
 Compression=lzma2/normal
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64
