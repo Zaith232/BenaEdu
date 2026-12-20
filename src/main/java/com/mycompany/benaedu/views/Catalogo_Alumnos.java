@@ -1617,6 +1617,7 @@ public class Catalogo_Alumnos extends javax.swing.JPanel {
 
             Connection con = null;
             btnAceptar.setEnabled(false);
+            boolean becaCambio = false;
 
             try {
                 ConDB db = new ConDB();
@@ -1683,6 +1684,9 @@ public class Catalogo_Alumnos extends javax.swing.JPanel {
                         psAx.setString(12, cicloEscolar);
 
                         boolean inscrito = existeInscripcion(con, matricula, cicloEscolar);
+                        String[] becaAnterior = becaInscripcion(con, matricula, cicloEscolar);
+                        becaCambio = inscrito && (!becaAnterior[0].equals(txtBeca.getText().trim())
+                                || (!txtBeca.getText().trim().isEmpty() && !becaAnterior[1].equalsIgnoreCase(tBeca)));
                         psAx.executeUpdate();
                         if (!inscrito) {
                             psAx.close();
@@ -1775,11 +1779,22 @@ public class Catalogo_Alumnos extends javax.swing.JPanel {
                             txtTipoAl.getText().trim(), cicloEscolar, matricula,
                             cmbGrado.getSelectedItem().toString(), txtGrupo.getText().trim(), usrSesion);
 
+                    // Si cambió la beca, las colegiaturas sin pagos se ajustan al nuevo porcentaje.
+                    int cargosAjustados = becaCambio
+                            ? recalcularBecaCargosPendientes(con, "12", cicloEscolar, matricula,
+                                    txtBeca.getText().trim(), tBeca, usrSesion)
+                            : 0;
+
                     con.commit();
                     con.setAutoCommit(true);
                     db.Cerrar();
 
-                    JOptionPane.showMessageDialog(dialogo, "Alumno guardado con éxito.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+                    String mensaje = "Alumno guardado con éxito.";
+                    if (cargosAjustados > 0) {
+                        mensaje += "\nSe recalcularon " + cargosAjustados
+                                + " colegiatura(s) pendiente(s) con la nueva beca.";
+                    }
+                    JOptionPane.showMessageDialog(dialogo, mensaje, "Éxito", JOptionPane.INFORMATION_MESSAGE);
                     dialogo.dispose();
                     cargarTablaAlumnos();
                 }
@@ -1814,6 +1829,84 @@ public class Catalogo_Alumnos extends javax.swing.JPanel {
                 return rs.next();
             }
         }
+    }
+
+    /** Clave y tipo de beca guardados en la inscripción; vacíos si no hay. */
+    static String[] becaInscripcion(Connection con, String matricula, String ciclo) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement(
+                "SELECT COALESCE(CBECA,''),COALESCE(TBECA,'') FROM tesaxce WHERE MAT=? AND CESC=? LIMIT 1")) {
+            ps.setString(1, matricula);
+            ps.setString(2, ciclo);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? new String[]{rs.getString(1).trim(), rs.getString(2).trim()} : new String[]{"", ""};
+            }
+        }
+    }
+
+    /** Porcentaje vigente de la beca para un tipo de concepto (I inscripción, C colegiatura); cero sin beca. */
+    static double porcentajeBeca(Connection con, String cBeca, String tipoConcepto) throws SQLException {
+        if (cBeca == null || cBeca.isBlank()) {
+            return 0.0;
+        }
+        String sql = "SELECT COALESCE(MAX(PDSC),0) FROM tesbede WHERE CBECA=? AND TCPTO=? "
+                + "AND (FVINI IS NULL OR FVINI<=CURDATE()) AND (FVFIN IS NULL OR FVFIN>=CURDATE())";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, cBeca.trim());
+            ps.setString(2, tipoConcepto);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getDouble(1) : 0.0;
+            }
+        }
+    }
+
+    /**
+     * Aplica la beca actual a las colegiaturas del ciclo que no tienen ningún pago ni cancelación.
+     * Las pagadas o con abonos se conservan tal como se cobraron.
+     * @return número de cargos recalculados
+     */
+    static int recalcularBecaCargosPendientes(Connection con, String cia, String ciclo, String matricula,
+            String cBeca, String tBeca, String usuario) throws SQLException {
+        double porcBeca = porcentajeBeca(con, cBeca, "C");
+        String claveBeca = porcBeca > 0 ? cBeca.trim() : "";
+        String tipoBeca = porcBeca > 0 ? tBeca : "";
+        String filtro = "CIA=? AND CESC=? AND MAT=? AND TCPTO='C' AND COALESCE(IPAGMN,0)=0 "
+                + "AND COALESCE(IPENMN,0)>0 AND COALESCE(MCAN,'')=''";
+        String sqlLeer = "SELECT IDCPT,IMPMN,PDSC,IRECMN FROM tescalu WHERE " + filtro;
+        String sqlActualizar = "UPDATE tescalu SET CBECA=?,TBECA=?,PBEC=?,IDSCMN=?,IBECMN=?,IMPTMN=?,IPENMN=?,"
+                + "USER=?,FEAC=CURDATE(),HOAC=DATE_FORMAT(NOW(),'%r') WHERE IDCPT=? AND " + filtro;
+        int ajustados = 0;
+        try (PreparedStatement psLeer = con.prepareStatement(sqlLeer);
+                PreparedStatement psAct = con.prepareStatement(sqlActualizar)) {
+            psLeer.setString(1, cia);
+            psLeer.setString(2, ciclo);
+            psLeer.setString(3, matricula);
+            try (ResultSet rs = psLeer.executeQuery()) {
+                while (rs.next()) {
+                    BigDecimal base = BigDecimal.valueOf(rs.getDouble("IMPMN"));
+                    if (base.signum() <= 0) {
+                        continue;
+                    }
+                    double porcPlan = Math.max(0, Math.min(100, rs.getDouble("PDSC")));
+                    ImportesCargoEscolar importes = ImportesCargoEscolar.calcular(base,
+                            BigDecimal.valueOf(porcPlan), BigDecimal.valueOf(porcBeca));
+                    BigDecimal total = importes.total().add(BigDecimal.valueOf(rs.getDouble("IRECMN")));
+                    psAct.setString(1, claveBeca);
+                    psAct.setString(2, tipoBeca);
+                    psAct.setDouble(3, porcBeca);
+                    psAct.setBigDecimal(4, importes.descuentoPlan());
+                    psAct.setBigDecimal(5, importes.descuentoBeca());
+                    psAct.setBigDecimal(6, total);
+                    psAct.setBigDecimal(7, total);
+                    psAct.setString(8, usuario);
+                    psAct.setInt(9, rs.getInt("IDCPT"));
+                    psAct.setString(10, cia);
+                    psAct.setString(11, ciclo);
+                    psAct.setString(12, matricula);
+                    ajustados += psAct.executeUpdate();
+                }
+            }
+        }
+        return ajustados;
     }
 
     /**
@@ -1854,24 +1947,8 @@ public class Catalogo_Alumnos extends javax.swing.JPanel {
             }
         }
 
-        if (!cBeca.isEmpty()) {
-            String sqlBeca = "SELECT TCPTO,MAX(PDSC) AS PDSC FROM tesbede "
-                    + "WHERE CBECA=? AND TCPTO IN ('I','C') "
-                    + "AND (FVINI IS NULL OR FVINI<=CURDATE()) AND (FVFIN IS NULL OR FVFIN>=CURDATE()) "
-                    + "GROUP BY TCPTO";
-            try (PreparedStatement ps = con.prepareStatement(sqlBeca)) {
-                ps.setString(1, cBeca);
-                try (ResultSet rs = ps.executeQuery()) {
-                    while (rs.next()) {
-                        if ("I".equalsIgnoreCase(rs.getString("TCPTO"))) {
-                            porcBecaInscripcion = rs.getDouble("PDSC");
-                        } else if ("C".equalsIgnoreCase(rs.getString("TCPTO"))) {
-                            porcBecaColegiatura = rs.getDouble("PDSC");
-                        }
-                    }
-                }
-            }
-        }
+        porcBecaInscripcion = porcentajeBeca(con, cBeca, "I");
+        porcBecaColegiatura = porcentajeBeca(con, cBeca, "C");
 
         String clavePlan = null;
         String sqlPlan = "SELECT CGPO,COALESCE(MAX(CASE WHEN TCPTO='I' THEN PDSC END),0) AS PINS "

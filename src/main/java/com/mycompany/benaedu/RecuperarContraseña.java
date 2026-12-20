@@ -4,7 +4,6 @@
  */
 package com.mycompany.benaedu;
 import com.mycompany.benaedu.db.ConDB;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -39,6 +38,50 @@ public class RecuperarContraseña extends javax.swing.JFrame {
     public RecuperarContraseña(String correoAdministrador) {
         this.correoAdministrador = correoAdministrador;
         initComponents();
+        ajustarDiseño();
+        setResizable(false); // la ventana mide lo que su contenido; maximizar solo dejaba espacio en blanco
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    /** Ventana de 900×560: recorta el fondo del editor (2528 px) y pone el formulario en la zona blanca de arriba a la derecha. */
+    private void ajustarDiseño() {
+        int ancho = 900, alto = 560;
+        java.awt.image.BufferedImage fondo = new java.awt.image.BufferedImage(ancho, alto, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        java.awt.Graphics2D g = fondo.createGraphics();
+        g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        // Recorte medido sobre la imagen: termina justo donde el dibujo se corta a la derecha y abajo.
+        g.drawImage(((javax.swing.ImageIcon) jLabel1.getIcon()).getImage(), 0, 0, ancho, alto, 335, 336, 1910, 1314, null);
+        g.dispose();
+        jLabel1.setIcon(new javax.swing.ImageIcon(fondo));
+        pnlBg.setPreferredSize(new java.awt.Dimension(ancho, alto));
+
+        java.awt.Color azulOscuro = new java.awt.Color(15, 53, 90), texto = new java.awt.Color(35, 55, 75);
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 34));
+        lblTitulo.setForeground(azulOscuro);
+        lblText.setText("Ingrese el correo electrónico del usuario");
+        lblText.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 15));
+        lblText.setForeground(texto);
+        lblEmail.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 15));
+        lblEmail.setForeground(azulOscuro);
+        txtEmail.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 15));
+        txtEmail.putClientProperty("JTextField.placeholderText", "correo@ejemplo.com");
+        txtEmail.putClientProperty("JComponent.roundRect", true);
+
+        btnSend.setText("ENVIAR");
+        CrearUsuarios.estilizarBotonRedondeado(btnSend, new java.awt.Color(218, 46, 61), new java.awt.Color(185, 35, 49), java.awt.Color.WHITE);
+        btnBack.setText("REGRESAR");
+        CrearUsuarios.estilizarBotonContorno(btnBack, new java.awt.Color(31, 86, 145), texto);
+        getRootPane().setDefaultButton(btnSend);
+
+        pnlBg.removeAll();
+        pnlBg.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 40, -1, -1));
+        pnlBg.add(lblText, new org.netbeans.lib.awtextra.AbsoluteConstraints(512, 98, -1, -1));
+        pnlBg.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 140, 90, 40));
+        pnlBg.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 140, 270, 40));
+        pnlBg.add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 200, 170, 44));
+        pnlBg.add(btnSend, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 200, 170, 44));
+        pnlBg.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, ancho, alto));
     }
 
     /**
@@ -265,7 +308,6 @@ public class RecuperarContraseña extends javax.swing.JFrame {
     
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
      this.dispose(); 
-        FlatMTMaterialLighterIJTheme.setup();
         Login login = new Login();
         login.setLocationRelativeTo(null);
         login.setVisible(true);

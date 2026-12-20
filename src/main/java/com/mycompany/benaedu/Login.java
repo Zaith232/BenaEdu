@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.benaedu;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import java.awt.Color;
 import com.mycompany.benaedu.db.ConDB;
 import java.sql.Connection;
@@ -27,16 +26,101 @@ public class Login extends javax.swing.JFrame {
         SesionUsuario.cerrar();
         initComponents();
         initStyles();
-     
+        setResizable(false); // la ventana mide lo que su contenido; maximizar solo dejaba espacio en blanco
+        pack();
+        setLocationRelativeTo(null);
     }
     
+    /** Rediseña la tarjeta en código: el layout del editor usaba márgenes fijos para centrar. */
     private void initStyles(){
-     lblUsuario.putClientProperty("FlatLaf.style", "font: bold 20");
-     lblUsuario.setForeground(new Color(179,207,229));
-     lblContraseña.putClientProperty("FlatLaf.style", "font: bold 20");
-     lblContraseña.setForeground(new Color(179,207,229));
-     lblTitulo.putClientProperty("FlatLaf.style", "font: bold 20");
-     lblTitulo.setForeground(new Color(179,207,229));
+        Color texto = javax.swing.UIManager.getColor("BenaEdu.texto");
+        Color titulo = javax.swing.UIManager.getColor("BenaEdu.titulo");
+
+        // El fondo mide 893 px pero el editor le dio 910: sobraba una franja blanca a la derecha.
+        javax.swing.Icon fondo = jLabel2.getIcon();
+        pnlBg.remove(jLabel2);
+        pnlBg.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, fondo.getIconWidth(), fondo.getIconHeight()));
+
+        jPanel1.setBackground(javax.swing.UIManager.getColor("BenaEdu.tarjeta"));
+        jPanel1.setBorder(new com.formdev.flatlaf.ui.FlatLineBorder(new java.awt.Insets(1, 1, 1, 1),
+                javax.swing.UIManager.getColor("BenaEdu.linea"), 1, 24));
+        jPanel1.putClientProperty("FlatLaf.style", "arc: 24");
+
+        java.awt.Image escudo = ((javax.swing.ImageIcon) jLabel3.getIcon()).getImage();
+        jLabel3.setIcon(new javax.swing.ImageIcon(escudo.getScaledInstance(-1, 120, java.awt.Image.SCALE_SMOOTH)));
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
+        lblTitulo.setForeground(titulo);
+        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        javax.swing.JLabel subtitulo = new javax.swing.JLabel("Inicia sesión para continuar", javax.swing.SwingConstants.CENTER);
+        subtitulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
+        subtitulo.setForeground(javax.swing.UIManager.getColor("Label.disabledForeground"));
+
+        for (javax.swing.JLabel etiqueta : new javax.swing.JLabel[]{lblUsuario, lblContraseña}) {
+            etiqueta.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+            etiqueta.setForeground(texto);
+            etiqueta.setIconTextGap(8);
+        }
+        lblUsuario.setText("Usuario");
+        lblContraseña.setText("Contraseña");
+        txtUser.putClientProperty("JTextField.placeholderText", "Ingresa tu usuario");
+        txtPassword.putClientProperty("JTextField.placeholderText", "Ingresa tu contraseña");
+        txtPassword.putClientProperty("FlatLaf.style", "showRevealButton: true");
+        for (javax.swing.JComponent campo : new javax.swing.JComponent[]{txtUser, txtPassword}) {
+            campo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 14));
+            campo.putClientProperty("JComponent.roundRect", true);
+        }
+
+        // Mismos botones que Crear Usuario: relleno rojo para la acción principal, contorno para la secundaria.
+        btnLogin.setText("INGRESAR");
+        CrearUsuarios.estilizarBotonRedondeado(btnLogin, new Color(218, 46, 61), new Color(185, 35, 49), Color.WHITE);
+        btnCreateUser.setText("CREAR USUARIO");
+        CrearUsuarios.estilizarBotonContorno(btnCreateUser, new Color(31, 86, 145), titulo);
+        btnForgotPassword.setText("¿Olvidaste tu contraseña?");
+        btnForgotPassword.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 13));
+        btnForgotPassword.setForeground(javax.swing.UIManager.getColor("BenaEdu.enlace"));
+        btnForgotPassword.putClientProperty("JButton.buttonType", "borderless");
+        for (javax.swing.JButton boton : new javax.swing.JButton[]{btnLogin, btnCreateUser, btnForgotPassword}) {
+            boton.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        }
+        getRootPane().setDefaultButton(btnLogin); // Enter inicia sesión
+
+        javax.swing.GroupLayout capa = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(capa);
+        int ancho = Short.MAX_VALUE, pref = javax.swing.GroupLayout.PREFERRED_SIZE;
+        capa.setHorizontalGroup(capa.createSequentialGroup().addGap(36).addGroup(capa.createParallelGroup()
+                .addComponent(jLabel3, 0, pref, ancho)
+                .addComponent(lblTitulo, 0, pref, ancho)
+                .addComponent(subtitulo, 0, pref, ancho)
+                .addComponent(lblUsuario, 0, pref, ancho)
+                .addComponent(txtUser, 0, pref, ancho)
+                .addComponent(lblContraseña, 0, pref, ancho)
+                .addComponent(txtPassword, 0, pref, ancho)
+                .addComponent(btnLogin, 0, pref, ancho)
+                .addComponent(btnCreateUser, 0, pref, ancho)
+                .addComponent(btnForgotPassword, 0, pref, ancho)).addGap(36));
+        capa.setVerticalGroup(capa.createSequentialGroup()
+                .addGap(16)
+                .addComponent(jLabel3, pref, 124, pref)
+                .addGap(6)
+                .addComponent(lblTitulo)
+                .addComponent(subtitulo)
+                .addGap(18)
+                .addComponent(lblUsuario)
+                .addGap(6)
+                .addComponent(txtUser, pref, 38, pref)
+                .addGap(12)
+                .addComponent(lblContraseña)
+                .addGap(6)
+                .addComponent(txtPassword, pref, 38, pref)
+                .addGap(20)
+                .addComponent(btnLogin, pref, 40, pref)
+                .addGap(8)
+                .addComponent(btnCreateUser, pref, 38, pref)
+                .addGap(4)
+                .addComponent(btnForgotPassword, pref, 28, pref)
+                .addGap(12));
     }
     
 
@@ -221,7 +305,6 @@ public class Login extends javax.swing.JFrame {
                 if (adminValido) {
                     // Contraseña válida, abrir formulario
                     this.dispose(); // cerrar login
-                    FlatMTMaterialLighterIJTheme.setup();
                     CrearUsuarios crear = new CrearUsuarios();
                     crear.setSize(893, 540); // Descomenta si necesitas un tamaño fijo
                     crear.setLocationRelativeTo(null);
@@ -292,9 +375,7 @@ public class Login extends javax.swing.JFrame {
                 if (adminValido) {
                     // Contraseña correcta -> Abrir la pantalla de recuperación
                     this.dispose(); // Cierra el login actual
-                    FlatMTMaterialLighterIJTheme.setup();
                     RecuperarContraseña recuperarContraseña = new RecuperarContraseña(correoAdministrador);
-                    recuperarContraseña.setSize(893, 540);
                     recuperarContraseña.setLocationRelativeTo(null);
                     recuperarContraseña.setVisible(true);
                 } else {
@@ -417,7 +498,7 @@ ventanaDashboard.setVisible(true);
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
-        FlatMTMaterialLighterIJTheme.setup();
+        Tema.aplicar();
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Login().setVisible(true));

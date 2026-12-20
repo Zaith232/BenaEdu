@@ -682,6 +682,18 @@ private String usuarioLogueado = "Admin";
                     JOptionPane.showMessageDialog(this, "Ingrese un importe válido.");
                     return;
                 }
+                double totalAPagarActual = Double.parseDouble(txtTotalPagarTab2.getText().trim().replace(",", ""));
+                double restante = totalAPagarActual - sumarImportes(modInstr, 7);
+                if (imp - restante > 0.005) {
+                    DecimalFormat dfAviso = new DecimalFormat("#,##0.00");
+                    JOptionPane.showMessageDialog(this,
+                            "El importe (" + dfAviso.format(imp) + ") es mayor que el saldo por cubrir ("
+                            + dfAviso.format(Math.max(0, restante)) + ").\n"
+                            + "Si el cargo no es correcto (por ejemplo, la beca cambió), corrígelo en el "
+                            + "Catálogo de Alumnos y vuelve a consultar al alumno.",
+                            "Importe excedido", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
                 String formaPago = txtFpago.getText().trim();
                 if (formaPago.isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Selecciona una forma de pago.");
@@ -968,7 +980,14 @@ private String usuarioLogueado = "Admin";
             try {
                 double totalSeleccionado = sumarImportes(modAPagar, 4);
                 double totalInstrumentos = sumarImportes(modInstr, 7);
-                if (Math.abs(totalSeleccionado - totalInstrumentos) > 0.01) {
+                if (totalInstrumentos - totalSeleccionado > 0.01) {
+                    JOptionPane.showMessageDialog(this,
+                            "Las formas de pago suman más que el total a pagar. Quita el excedente "
+                            + "(doble clic sobre la forma de pago) antes de cobrar.",
+                            "Atención", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+                if (totalSeleccionado - totalInstrumentos > 0.01) {
                     JOptionPane.showMessageDialog(this, "El importe registrado no cubre el saldo total a pagar.", "Atención", JOptionPane.WARNING_MESSAGE);
                     return;
                 }

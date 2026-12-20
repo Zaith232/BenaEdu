@@ -275,7 +275,6 @@ com\mycompany\benaedu\views\Interfase_Bancaria_BCM$Opcion.class
 com\mycompany\benaedu\views\Tipo_Proveedor.class
 com\mycompany\benaedu\views\Captura_Polizas$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Libro_Mayor$1BuscadorFlotante$1.class
-com\mycompany\benaedu\EditarUsuario$1.class
 com\mycompany\benaedu\RestablecerContraseña$2.class
 com\mycompany\benaedu\views\Balanza_Comprobacion$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Consulta_Pagos$1BuscadorFlotante$2.class
@@ -293,6 +292,7 @@ com\mycompany\benaedu\views\Catalogo_Cajeros.class
 com\mycompany\benaedu\views\FEL$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Centros_costos$6.class
 com\mycompany\benaedu\views\Resumen_Conceptos_Pagados$1BuscadorFlotante.class
+com\mycompany\benaedu\Tema.class
 com\mycompany\benaedu\views\Catalogo_Tipo_Alumno$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Cobranza_Escolar$2.class
 com\mycompany\benaedu\views\Libro_Diario$1BuscadorFlotante$1.class

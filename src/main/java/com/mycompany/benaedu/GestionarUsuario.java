@@ -4,7 +4,6 @@
  */
 package com.mycompany.benaedu;
 
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import com.mycompany.benaedu.db.ConDB;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -26,6 +25,28 @@ public class GestionarUsuario extends javax.swing.JFrame {
     public GestionarUsuario() {
         initComponents();
         cargarUsuarios();
+        estilizarBotones();
+        setResizable(false); // la ventana mide lo que su contenido; maximizar solo dejaba espacio en blanco
+        pack();
+        setLocationRelativeTo(null);
+    }
+
+    /** Mismos botones que Crear Usuario, centrados bajo la tabla y con ancho para el texto en mayúsculas. */
+    private void estilizarBotones() {
+        java.awt.Color azul = new java.awt.Color(31, 86, 145), texto = new java.awt.Color(35, 55, 75);
+        btnBack.setText("REGRESAR");
+        CrearUsuarios.estilizarBotonContorno(btnBack, azul, texto);
+        btnEditUser.setText("EDITAR");
+        CrearUsuarios.estilizarBotonContorno(btnEditUser, azul, texto);
+        btnDeleteUser.setText("ELIMINAR");
+        btnDeleteUser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/delete2.png")));
+        CrearUsuarios.estilizarBotonRedondeado(btnDeleteUser, new java.awt.Color(218, 46, 61),
+                new java.awt.Color(185, 35, 49), java.awt.Color.WHITE);
+        javax.swing.JButton[] botones = {btnBack, btnEditUser, btnDeleteUser};
+        for (int i = 0; i < botones.length; i++) {
+            pnlBg.remove(botones[i]);
+            pnlBg.add(botones[i], new org.netbeans.lib.awtextra.AbsoluteConstraints(255 + i * 200, 566, 170, 44), 0);
+        }
     }
     
     private void cargarUsuarios() {
@@ -221,7 +242,6 @@ public class GestionarUsuario extends javax.swing.JFrame {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
             this.dispose(); // Cierra la ventana actual
-    FlatMTMaterialLighterIJTheme.setup();
     CrearUsuarios crearUsuario = new CrearUsuarios();
     crearUsuario.setSize(893, 540);
     crearUsuario.setLocationRelativeTo(null);

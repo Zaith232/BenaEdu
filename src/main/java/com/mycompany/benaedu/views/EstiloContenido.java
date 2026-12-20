@@ -10,16 +10,15 @@ import javax.swing.text.JTextComponent;
 
 /** Estilo local de los módulos; no cambia el tema global ni la navegación. */
 final class EstiloContenido {
-    private static final Color FONDO = new Color(245, 247, 251);
-    private static final Color TEXTO = new Color(39, 52, 73);
+    // Colores por modo: resources/com/mycompany/benaedu/tema/Flat{Light,Dark}Laf.properties
+    private static Color FONDO, TEXTO, LINEA, SELECCION, TARJETA, REJILLA, PELIGRO_FONDO, PELIGRO_TEXTO;
     private static final Color AZUL = new Color(37, 99, 185);
-    private static final Color LINEA = new Color(220, 227, 237);
-    private static final Color SELECCION = new Color(226, 237, 253);
 
     private EstiloContenido() { }
 
     /** Aplica el diseño al módulo una vez terminada su construcción. */
     static void aplicar(JPanel vista) {
+        cargarColores();
         estilizar(vista);
         vista.setBackground(FONDO);
         // Solo reorganiza los catálogos simples, sin filtros ni posiciones absolutas.
@@ -33,8 +32,20 @@ final class EstiloContenido {
 
     /** Estiliza los diálogos de contenido antes de mostrarlos. */
     static void aplicar(JDialog dialogo) {
+        cargarColores();
         estilizar(dialogo.getContentPane());
         dialogo.getContentPane().setBackground(FONDO);
+    }
+
+    private static void cargarColores() {
+        FONDO = UIManager.getColor("BenaEdu.fondo");
+        TEXTO = UIManager.getColor("BenaEdu.texto");
+        LINEA = UIManager.getColor("BenaEdu.linea");
+        SELECCION = UIManager.getColor("BenaEdu.seleccion");
+        TARJETA = UIManager.getColor("BenaEdu.tarjeta");
+        REJILLA = UIManager.getColor("BenaEdu.rejilla");
+        PELIGRO_FONDO = UIManager.getColor("BenaEdu.peligroFondo");
+        PELIGRO_TEXTO = UIManager.getColor("BenaEdu.peligroTexto");
     }
 
     private static boolean organizarCatalogo(JPanel panel) {
@@ -80,18 +91,18 @@ final class EstiloContenido {
             componente.setForeground(TEXTO);
         }
         if (componente instanceof JPanel panel) {
-            panel.setBackground(Color.WHITE);
+            panel.setBackground(TARJETA);
             modernizarBorde(panel);
             for (Component hijo : panel.getComponents()) estilizar(hijo);
         } else if (componente instanceof JButton boton) {
             estilizarBoton(boton);
         } else if (componente instanceof JTable tabla) {
-            tabla.setBackground(Color.WHITE);
+            tabla.setBackground(TARJETA);
             tabla.setForeground(TEXTO);
             tabla.setRowHeight(Math.max(32, tabla.getRowHeight()));
             tabla.setShowVerticalLines(false);
             tabla.setShowHorizontalLines(true);
-            tabla.setGridColor(new Color(237, 241, 246));
+            tabla.setGridColor(REJILLA);
             tabla.setIntercellSpacing(new Dimension(0, 1));
             tabla.setSelectionBackground(SELECCION);
             tabla.setSelectionForeground(TEXTO);
@@ -106,13 +117,13 @@ final class EstiloContenido {
             }
         } else if (componente instanceof JScrollPane scroll) {
             modernizarBorde(scroll);
-            scroll.getViewport().setBackground(Color.WHITE);
+            scroll.getViewport().setBackground(TARJETA);
             scroll.getVerticalScrollBar().setUnitIncrement(24);
             if (scroll.getViewport().getView() != null) estilizar(scroll.getViewport().getView());
         } else if (componente instanceof JTabbedPane pestanas) {
             pestanas.setBackground(FONDO);
             pestanas.setForeground(TEXTO);
-            pestanas.putClientProperty("FlatLaf.style", "tabHeight: 34; selectedBackground: #ffffff; underlineColor: #2563b9");
+            pestanas.putClientProperty("FlatLaf.style", "tabHeight: 34; selectedBackground: $BenaEdu.tarjeta; underlineColor: #2563b9");
             for (int i = 0; i < pestanas.getTabCount(); i++) estilizar(pestanas.getComponentAt(i));
         } else if (componente instanceof JSplitPane divisor) {
             divisor.setBorder(BorderFactory.createEmptyBorder());
@@ -120,17 +131,17 @@ final class EstiloContenido {
             if (divisor.getLeftComponent() != null) estilizar(divisor.getLeftComponent());
             if (divisor.getRightComponent() != null) estilizar(divisor.getRightComponent());
         } else if (componente instanceof JTextComponent campo) {
-            campo.setBackground(campo.isEditable() ? Color.WHITE : FONDO);
+            campo.setBackground(campo.isEditable() ? TARJETA : FONDO);
             campo.setSelectionColor(SELECCION);
             campo.setSelectedTextColor(TEXTO);
             if (campo instanceof JTextField) {
-                campo.putClientProperty("FlatLaf.style", "arc: 8; borderColor: #dce3ed; focusColor: #2563b9");
+                campo.putClientProperty("FlatLaf.style", "arc: 8; borderColor: $BenaEdu.linea; focusColor: #2563b9");
             }
         } else if (componente instanceof JComboBox<?> combo) {
-            combo.setBackground(Color.WHITE);
-            combo.putClientProperty("FlatLaf.style", "arc: 8; borderColor: #dce3ed; focusColor: #2563b9");
+            combo.setBackground(TARJETA);
+            combo.putClientProperty("FlatLaf.style", "arc: 8; borderColor: $BenaEdu.linea; focusColor: #2563b9");
         } else if (componente instanceof JSpinner spinner) {
-            spinner.putClientProperty("FlatLaf.style", "arc: 8; borderColor: #dce3ed; focusColor: #2563b9");
+            spinner.putClientProperty("FlatLaf.style", "arc: 8; borderColor: $BenaEdu.linea; focusColor: #2563b9");
         } else if (componente instanceof JCheckBox || componente instanceof JRadioButton) {
             ((JComponent) componente).setOpaque(false);
         } else if (componente instanceof JProgressBar barra) {
@@ -143,17 +154,17 @@ final class EstiloContenido {
         String texto = boton.getText() == null ? "" : boton.getText().toLowerCase(Locale.ROOT).strip();
         boolean principal = texto.matches("^(añadir|agregar|nuevo|nueva|guardar|aceptar|generar?|aplicar|procesar|consultar|buscar|cargar|imprimir)(\\s.*|…)?$");
         boolean eliminar = texto.startsWith("eliminar") || texto.startsWith("borrar");
-        Color fondo = principal ? AZUL : eliminar ? new Color(255, 241, 242) : Color.WHITE;
-        Color tinta = principal ? Color.WHITE : eliminar ? new Color(177, 37, 56) : TEXTO;
+        Color fondo = principal ? AZUL : eliminar ? PELIGRO_FONDO : TARJETA;
+        Color tinta = principal ? Color.WHITE : eliminar ? PELIGRO_TEXTO : TEXTO;
         boton.setBackground(fondo);
         boton.setForeground(tinta);
         boton.setFont(boton.getFont().deriveFont(Font.BOLD));
         boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         boton.putClientProperty("FlatLaf.style", "arc: 10; borderWidth: 1; borderColor: "
-                + (principal ? "#2563b9" : eliminar ? "#fecdd3" : "#dce3ed")
+                + (principal ? "#2563b9" : eliminar ? "$BenaEdu.peligroBorde" : "$BenaEdu.linea")
                 + "; focusWidth: 2; focusedBorderColor: #2563b9; hoverBackground: "
-                + (principal ? "#1d529e" : eliminar ? "#ffe4e6" : "#edf3fc")
-                + "; pressedBackground: " + (principal ? "#194582" : "#dce8f7"));
+                + (principal ? "#1d529e" : eliminar ? "$BenaEdu.peligroHover" : "$BenaEdu.hover")
+                + "; pressedBackground: " + (principal ? "#194582" : "$BenaEdu.presionado"));
     }
 
     private static void modernizarBorde(JComponent componente) {

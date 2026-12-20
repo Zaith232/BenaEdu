@@ -8,7 +8,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import javax.swing.JOptionPane;
 import org.mindrot.jbcrypt.BCrypt;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 /**
  *
  * @author b17za
@@ -337,7 +336,6 @@ public class RestablecerContraseña extends javax.swing.JFrame {
                 
                 // 3. Cerramos esta ventana y devolvemos al usuario al Login
                 this.dispose();
-                FlatMTMaterialLighterIJTheme.setup();
                 Login login = new Login();
                 login.setLocationRelativeTo(null);
                 login.setVisible(true);

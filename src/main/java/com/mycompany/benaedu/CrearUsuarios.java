@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.benaedu;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import com.mycompany.benaedu.db.ConDB;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,6 +18,8 @@ public class CrearUsuarios extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CrearUsuarios.class.getName());
     private final javax.swing.JComboBox<Compania> compania = new javax.swing.JComboBox<>();
+    private final javax.swing.JLabel lblCompania = new javax.swing.JLabel("COMPAÑÍA:",
+            new javax.swing.ImageIcon(CrearUsuarios.class.getResource("/compania.png")), javax.swing.SwingConstants.LEADING);
     private final java.util.Map<String, javax.swing.JCheckBox> permisos = new java.util.LinkedHashMap<>();
     private final javax.swing.JButton marcarTodos = new javax.swing.JButton("Marcar todos");
     private final javax.swing.JButton quitarTodos = new javax.swing.JButton("Quitar todos");
@@ -48,7 +49,7 @@ public class CrearUsuarios extends javax.swing.JFrame {
         }
         javax.swing.JPanel campos = new javax.swing.JPanel(new java.awt.GridLayout(0, 2, 10, 8));
         campos.setOpaque(false);
-        javax.swing.JLabel[] etiquetas = {lblUser, lblName, lblLastName, lblPassword, lblCorreo, lblRol, new javax.swing.JLabel("COMPAÑÍA:")};
+        javax.swing.JLabel[] etiquetas = {lblUser, lblName, lblLastName, lblPassword, lblCorreo, lblRol, lblCompania};
         javax.swing.JComponent[] entradas = {txtUser, txtName, txtLastNames, txtPassword, txtEmail, cmbRol, compania};
         for (int i = 0; i < etiquetas.length; i++) { campos.add(etiquetas[i]); campos.add(entradas[i]); }
         javax.swing.JPanel lista = new javax.swing.JPanel();
@@ -150,6 +151,7 @@ public class CrearUsuarios extends javax.swing.JFrame {
     lblPassword.setForeground(azulOscuro);
     lblCorreo.setForeground(azulOscuro);
     lblRol.setForeground(azulOscuro);
+    lblCompania.setForeground(azulOscuro);
 
     lblUser.setFont(fuenteEtiqueta);
     lblName.setFont(fuenteEtiqueta);
@@ -157,6 +159,7 @@ public class CrearUsuarios extends javax.swing.JFrame {
     lblPassword.setFont(fuenteEtiqueta);
     lblCorreo.setFont(fuenteEtiqueta);
     lblRol.setFont(fuenteEtiqueta);
+    lblCompania.setFont(fuenteEtiqueta);
     
     //
     java.awt.Font fuenteCampo =
@@ -224,7 +227,8 @@ public class CrearUsuarios extends javax.swing.JFrame {
 }
     //
     
-    private void estilizarBotonRedondeado(
+    /** Botón relleno y redondeado; también lo usan Login y GestionarUsuario. */
+    static void estilizarBotonRedondeado(
         javax.swing.JButton boton,
         java.awt.Color colorNormal,
         java.awt.Color colorHover,
@@ -287,7 +291,8 @@ public class CrearUsuarios extends javax.swing.JFrame {
     });
 }
     //
-    private void estilizarBotonContorno(
+    /** Botón de contorno; también lo usan Login y GestionarUsuario. */
+    static void estilizarBotonContorno(
         javax.swing.JButton boton,
         java.awt.Color colorBorde,
         java.awt.Color colorTexto) {
@@ -326,14 +331,8 @@ public class CrearUsuarios extends javax.swing.JFrame {
                     java.awt.RenderingHints.VALUE_ANTIALIAS_ON
             );
 
-            java.awt.Color fondoBoton =
-                    java.awt.Color.WHITE;
-
-            if (botonActual.getModel().isRollover()) {
-                fondoBoton = new java.awt.Color(
-                        235, 243, 250
-                );
-            }
+            java.awt.Color fondoBoton = javax.swing.UIManager.getColor(
+                    botonActual.getModel().isRollover() ? "BenaEdu.hover" : "BenaEdu.tarjeta");
 
             g2.setColor(fondoBoton);
             g2.fillRoundRect(
@@ -524,18 +523,14 @@ public class CrearUsuarios extends javax.swing.JFrame {
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
            this.dispose(); // Cierra la ventana actual
-    FlatMTMaterialLighterIJTheme.setup();
     Login login = new Login();
-    login.setSize(893, 540);
     login.setLocationRelativeTo(null);
     login.setVisible(true);
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnExisitngUsersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExisitngUsersActionPerformed
           this.dispose(); // Cierra la ventana actual
-    FlatMTMaterialLighterIJTheme.setup();
     GestionarUsuario gestionarUsuario = new GestionarUsuario();
-    gestionarUsuario.setSize(893, 540);
     gestionarUsuario.setLocationRelativeTo(null);
     gestionarUsuario.setVisible(true);
     }//GEN-LAST:event_btnExisitngUsersActionPerformed

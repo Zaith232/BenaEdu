@@ -1,6 +1,5 @@
 package com.mycompany.benaedu.views;
 
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -24,7 +23,7 @@ public final class EstiloContenidoTest {
             @Override public void close() { }
         });
         SwingUtilities.invokeAndWait(() -> {
-            FlatMTMaterialLighterIJTheme.setup();
+            com.mycompany.benaedu.Tema.aplicar(false);
             Object fondoGlobal = UIManager.get("Panel.background");
             JPanel controlExterno = new JPanel();
             Color fondoExterno = controlExterno.getBackground();
@@ -61,6 +60,10 @@ public final class EstiloContenidoTest {
             renderizar(new Generar_Referencias_Bancarias("Admin", false), "referencias-modernas", 1000, 700);
             renderizar(new Interfase_Bancaria_BCM("Admin", false), "bcm-moderno", 1000, 650);
             renderizar(new Actualizacion_Saldo(), "actualizacion-moderna", 750, 430);
+            com.mycompany.benaedu.Tema.aplicar(true);
+            JPanel oscuro = new Tipo_Proveedor();
+            verificar(oscuro.getBackground().getRed() < 80, "El modo oscuro no oscureció el módulo");
+            renderizar(oscuro, "catalogo-oscuro", 1000, 600);
         });
         verificar(errores.get() == 0, "FlatLaf notificó propiedades de estilo inválidas");
         System.out.println("OK: estilo local, acciones, datos, permisos y vistas de muestra.");

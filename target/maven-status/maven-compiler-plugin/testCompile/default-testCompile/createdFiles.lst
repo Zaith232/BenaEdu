@@ -3,6 +3,7 @@ com\mycompany\benaedu\services\InterfaseBcmTest.class
 com\mycompany\benaedu\services\ReferenciasBancariasTest.class
 com\mycompany\benaedu\services\ArchivoReferenciasBancariasTest.class
 com\mycompany\benaedu\services\ArchivoReferenciasBancariasTest$Base.class
+com\mycompany\benaedu\views\CatalogoAlumnosBecaTest.class
 com\mycompany\benaedu\views\InterfaseBcmPantallaTest.class
 com\mycompany\benaedu\db\PermisosUsuarioTest$Operacion.class
 com\mycompany\benaedu\db\AuditoriaTest.class

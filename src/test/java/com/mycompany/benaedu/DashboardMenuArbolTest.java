@@ -87,6 +87,12 @@ public final class DashboardMenuArbolTest {
                     java.awt.event.MouseEvent.BUTTON1);
             for (var listener : arbol.getMouseListeners()) listener.mouseClicked(click);
             if (!arbol.isExpanded(ruta)) throw new AssertionError("El clic no abrió la categoría");
+            var hoja = arbol.getPathBounds(ruta.pathByAddingChild(rama.getChildAt(0)));
+            var fueraDelTexto = new java.awt.event.MouseEvent(arbol, java.awt.event.MouseEvent.MOUSE_CLICKED,
+                    System.currentTimeMillis(), 0, arbol.getWidth() - 5, hoja.y + hoja.height / 2, 1, false,
+                    java.awt.event.MouseEvent.BUTTON1);
+            for (var listener : arbol.getMouseListeners()) listener.mouseClicked(fueraDelTexto);
+            if (llamadas[0] != 2) throw new AssertionError("El clic a la derecha del nombre no abrió el módulo");
 
             comprobarLayout(args.length > 0 ? args[0] : null);
         });

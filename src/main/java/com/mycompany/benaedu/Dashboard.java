@@ -5,7 +5,6 @@
 package com.mycompany.benaedu;
 
 import com.formdev.flatlaf.FlatLightLaf;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 import com.mycompany.benaedu.views.Companias;
 import com.mycompany.benaedu.views.Principal;
 import com.mycompany.benaedu.views.Centros_costos;
@@ -33,6 +32,9 @@ private String usuarioCodigo = "Admin"; // Guarda el alias de login
     private int indiceSeleccionadoBusqueda = -1;
     private final java.util.Map<javax.swing.JButton, javax.swing.JScrollPane> ramasMenu = new java.util.LinkedHashMap<>();
     private java.util.Set<String> apartadosPermitidos = java.util.Set.of();
+    private final javax.swing.JButton btnModo = new javax.swing.JButton();
+    private final javax.swing.JButton btnSalir = new javax.swing.JButton();
+    private final javax.swing.JPanel filaModo = new javax.swing.JPanel(new java.awt.BorderLayout(8, 0));
 
     public Dashboard(String nombreUsuario,String usuarioCodigo) {
        if (SesionUsuario.usuario().isBlank()) {
@@ -52,6 +54,41 @@ private String usuarioCodigo = "Admin"; // Guarda el alias de login
     configurarMenuEscolar();
 
     configurarBuscador();
+
+    estilizarBotonMenu(btnModo);
+    btnModo.setText(Tema.oscuro() ? "Modo claro" : "Modo oscuro");
+    btnModo.setToolTipText("Cambiar entre modo claro y oscuro");
+    btnModo.addActionListener(e -> cambiarModo());
+    estilizarBotonMenu(btnSalir);
+    btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout.png")));
+    btnSalir.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+    btnSalir.setPreferredSize(new java.awt.Dimension(50, 50));
+    btnSalir.setToolTipText("Cerrar sesión");
+    btnSalir.getAccessibleContext().setAccessibleName("Cerrar sesión");
+    btnSalir.addActionListener(e -> cerrarSesion());
+    filaModo.setOpaque(false);
+    filaModo.add(btnModo, java.awt.BorderLayout.CENTER);
+    filaModo.add(btnSalir, java.awt.BorderLayout.EAST);
+    actualizarLayoutMenu();
+    }
+
+    private void cerrarSesion() {
+        if (javax.swing.JOptionPane.showConfirmDialog(this, "¿Deseas cerrar sesión?", "Cerrar sesión",
+                javax.swing.JOptionPane.YES_NO_OPTION) != javax.swing.JOptionPane.YES_OPTION) return;
+        dispose();
+        Login login = new Login(); // su constructor borra la sesión actual
+        login.setLocationRelativeTo(null);
+        login.setVisible(true);
+    }
+
+    /** Los colores se leen al construir las vistas, por eso se vuelve a abrir el menú con el nuevo modo. */
+    private void cambiarModo() {
+        Tema.alternar();
+        Dashboard nuevo = new Dashboard(usuarioActual, usuarioCodigo);
+        nuevo.setBounds(getBounds());
+        nuevo.setExtendedState(getExtendedState());
+        nuevo.setVisible(true);
+        dispose();
     }
 public String getUsuarioCodigo() {
     return this.usuarioCodigo != null ? this.usuarioCodigo : "Admin";
@@ -162,9 +199,14 @@ public String getUsuarioCodigo() {
         arbol.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-                var ruta = arbol.getPathForLocation(e.getX(), e.getY());
+                // Toda la fila es clicable, no solo el texto; a la izquierda del texto de una categoría
+                // queda la flecha, que el propio JTree ya abre y cierra.
+                int fila = arbol.getClosestRowForLocation(e.getX(), e.getY());
+                var limites = fila < 0 ? null : arbol.getRowBounds(fila);
+                var ruta = fila < 0 ? null : arbol.getPathForRow(fila);
                 if (javax.swing.SwingUtilities.isLeftMouseButton(e) && e.getClickCount() == 1
-                        && ruta != null && e.getX() >= arbol.getPathBounds(ruta).x) {
+                        && limites != null && e.getY() >= limites.y && e.getY() < limites.y + limites.height
+                        && (arbol.getModel().isLeaf(ruta.getLastPathComponent()) || e.getX() >= limites.x)) {
                     arbol.setSelectionPath(ruta);
                     activar.run();
                 }
@@ -181,12 +223,12 @@ public String getUsuarioCodigo() {
 
     private void actualizarLayoutMenu() {
         configurarLayoutMenu(jpMenu, new javax.swing.JLabel[]{lblLogo, jLabel1, jLabel2, jLabel3},
-                new javax.swing.JButton[]{btnInfoMaestra, btnTransacciones, btnEscolar}, ramasMenu);
+                new javax.swing.JComponent[]{btnInfoMaestra, btnTransacciones, btnEscolar, filaModo}, ramasMenu);
     }
 
     /** Distribuye encabezado, botones y rama abierta sin superponer componentes. */
     static void configurarLayoutMenu(javax.swing.JPanel jpMenu, javax.swing.JLabel[] encabezado,
-            javax.swing.JButton[] botones, java.util.Map<javax.swing.JButton, javax.swing.JScrollPane> ramasMenu) {
+            javax.swing.JComponent[] botones, java.util.Map<javax.swing.JButton, javax.swing.JScrollPane> ramasMenu) {
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(jpMenu);
         jpMenu.setLayout(layout);
         javax.swing.GroupLayout.ParallelGroup columnas = layout.createParallelGroup();
@@ -831,8 +873,8 @@ public String getUsuarioCodigo() {
                     item.setForeground(java.awt.Color.WHITE);
                 } else {
                     item.setArmed(false);
-                    item.setBackground(java.awt.Color.WHITE);
-                    item.setForeground(java.awt.Color.BLACK);
+                    item.setBackground(javax.swing.UIManager.getColor("BenaEdu.tarjeta"));
+                    item.setForeground(javax.swing.UIManager.getColor("BenaEdu.texto"));
                 }
             }
         }
@@ -848,11 +890,11 @@ public String getUsuarioCodigo() {
 //
     
     private void AplicarDiseñoPersonalizado() {
-        java.awt.Color fondo = new java.awt.Color(247, 249, 252);
-        java.awt.Color tarjeta = new java.awt.Color(255, 255, 255);
+        java.awt.Color fondo = javax.swing.UIManager.getColor("BenaEdu.fondo");
+        java.awt.Color tarjeta = javax.swing.UIManager.getColor("BenaEdu.tarjeta");
 
         java.awt.Color azulSidebar = new java.awt.Color(11, 49, 91);
-        java.awt.Color azulTexto = new java.awt.Color(18, 52, 91);
+        java.awt.Color azulTexto = javax.swing.UIManager.getColor("BenaEdu.titulo");
         java.awt.Color azulPrincipal = new java.awt.Color(27, 78, 125);
 
         java.awt.Color rojoActivo = new java.awt.Color(229, 30, 42);
@@ -862,7 +904,7 @@ public String getUsuarioCodigo() {
             new java.awt.Color(100, 116, 139);
 
         java.awt.Color borde =
-            new java.awt.Color(226, 232, 240);
+            javax.swing.UIManager.getColor("BenaEdu.linea");
     
         //
         background.setOpaque(true);
@@ -901,7 +943,7 @@ public String getUsuarioCodigo() {
         );
         
         //
-        txtSearch.setBackground(java.awt.Color.WHITE);
+        txtSearch.setBackground(tarjeta);
         txtSearch.setForeground(azulTexto);
         txtSearch.setCaretColor(azulTexto);
         txtSearch.setFont(
@@ -1248,7 +1290,7 @@ public String getUsuarioCodigo() {
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
-        FlatMTMaterialLighterIJTheme.setup();
+        Tema.aplicar();
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> {

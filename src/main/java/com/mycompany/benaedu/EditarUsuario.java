@@ -5,7 +5,6 @@
 package com.mycompany.benaedu;
 import com.mycompany.benaedu.db.ConDB;
 import javax.swing.JOptionPane;
-import com.formdev.flatlaf.intellijthemes.materialthemeuilite.FlatMTMaterialLighterIJTheme;
 /**
  *
  * @author b17za
@@ -97,9 +96,9 @@ public class EditarUsuario extends javax.swing.JFrame {
         marcarTodos.addActionListener(e -> casillasPermisos.values().forEach(c -> { if (c.isEnabled()) c.setSelected(true); }));
         quitarTodos.addActionListener(e -> casillasPermisos.values().forEach(c -> { if (c.isEnabled()) c.setSelected(false); }));
         javax.swing.JPanel cabecera = new javax.swing.JPanel(new java.awt.BorderLayout());
-        cabecera.setOpaque(false); cabecera.add(lblTitulo, java.awt.BorderLayout.WEST); cabecera.add(btnBack, java.awt.BorderLayout.EAST);
+        cabecera.setOpaque(false); cabecera.add(lblTitulo, java.awt.BorderLayout.WEST);
         javax.swing.JPanel pie = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
-        pie.setOpaque(false); pie.add(new javax.swing.JLabel("Los administradores tienen acceso completo.")); pie.add(btnSave);
+        pie.setOpaque(false); pie.add(new javax.swing.JLabel("Los administradores tienen acceso completo.")); pie.add(btnBack); pie.add(btnSave);
         pnlBg.removeAll();
         pnlBg.setLayout(new java.awt.BorderLayout(12, 12));
         pnlBg.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 24, 16, 24));
@@ -146,14 +145,12 @@ public class EditarUsuario extends javax.swing.JFrame {
     
     // --- Diseño visual: no modifica eventos ni lógica de base de datos ---
     private void aplicarDiseñoPersonalizado() {
-        java.awt.Color fondo = new java.awt.Color(21, 45, 74);
+        java.awt.Color fondo = new java.awt.Color(248, 250, 252); // mismo fondo que Crear Usuario
         java.awt.Color tarjeta = new java.awt.Color(248, 250, 252);
         java.awt.Color azulPrincipal = new java.awt.Color(45, 111, 171);
         java.awt.Color azulPrincipalHover = new java.awt.Color(36, 91, 143);
-        java.awt.Color azulPrincipalPresionado = new java.awt.Color(29, 73, 116);
         java.awt.Color azulSecundario = new java.awt.Color(220, 235, 244);
         java.awt.Color azulSecundarioHover = new java.awt.Color(201, 222, 235);
-        java.awt.Color azulSecundarioPresionado = new java.awt.Color(184, 210, 226);
         java.awt.Color texto = new java.awt.Color(25, 54, 82);
         java.awt.Color borde = new java.awt.Color(184, 204, 221);
 
@@ -169,20 +166,11 @@ public class EditarUsuario extends javax.swing.JFrame {
                 1
         ));
 
-        estilizarBotonRedondeado(
-                btnSave,
-                azulPrincipal,
-                azulPrincipalHover,
-                azulPrincipalPresionado,
-                java.awt.Color.WHITE
-        );
-        estilizarBotonRedondeado(
-                btnBack,
-                azulSecundario,
-                azulSecundarioHover,
-                azulSecundarioPresionado,
-                texto
-        );
+        // Mismos botones que las demás ventanas, con los colores propios de esta.
+        btnSave.setText("GUARDAR");
+        CrearUsuarios.estilizarBotonRedondeado(btnSave, azulPrincipal, azulPrincipalHover, java.awt.Color.WHITE);
+        btnBack.setText("REGRESAR");
+        CrearUsuarios.estilizarBotonRedondeado(btnBack, azulSecundario, azulSecundarioHover, texto);
 
         estilizarCampo(txtUser, texto, borde);
         estilizarCampo(txtEmail, texto, borde);
@@ -197,55 +185,7 @@ public class EditarUsuario extends javax.swing.JFrame {
         lblRol.setForeground(texto);
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
-        lblTitulo.setForeground(java.awt.Color.WHITE);
-    }
-
-    private void estilizarBotonRedondeado(
-            javax.swing.JButton boton,
-            java.awt.Color normal,
-            java.awt.Color hover,
-            java.awt.Color presionado,
-            java.awt.Color colorTexto) {
-
-        boton.setBackground(normal);
-        boton.setForeground(colorTexto);
-        boton.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 14));
-        boton.setFocusPainted(false);
-        boton.setBorderPainted(false);
-        boton.setContentAreaFilled(false);
-        boton.setOpaque(false);
-        boton.setRolloverEnabled(true);
-        boton.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        boton.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 18, 8, 18));
-
-        // Se conserva la integración con FlatLaf y se fuerza el arco visual.
-        boton.putClientProperty("JButton.buttonType", "roundRect");
-        boton.putClientProperty("FlatLaf.style", "arc: 18; focusWidth: 0; borderWidth: 0");
-
-        boton.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
-            @Override
-            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
-                javax.swing.AbstractButton button = (javax.swing.AbstractButton) c;
-                java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
-                g2.setRenderingHint(
-                        java.awt.RenderingHints.KEY_ANTIALIASING,
-                        java.awt.RenderingHints.VALUE_ANTIALIAS_ON
-                );
-
-                java.awt.Color colorActual = normal;
-                if (button.getModel().isPressed()) {
-                    colorActual = presionado;
-                } else if (button.getModel().isRollover()) {
-                    colorActual = hover;
-                }
-
-                g2.setColor(colorActual);
-                g2.fillRoundRect(0, 0, c.getWidth() - 1, c.getHeight() - 1, 18, 18);
-                g2.dispose();
-
-                super.paint(g, c);
-            }
-        });
+        lblTitulo.setForeground(new java.awt.Color(15, 53, 90));
     }
 
     private void estilizarCampo(javax.swing.JComponent campo, java.awt.Color texto, java.awt.Color borde) {
@@ -435,7 +375,6 @@ public class EditarUsuario extends javax.swing.JFrame {
                 
                 // Si todo sale bien, regresamos a la pantalla de gestión
                 this.dispose();
-                FlatMTMaterialLighterIJTheme.setup();
                 GestionarUsuario gestionar = new GestionarUsuario();
                 gestionar.setLocationRelativeTo(null);
                 gestionar.setVisible(true);
@@ -449,7 +388,6 @@ public class EditarUsuario extends javax.swing.JFrame {
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
 // Simplemente cerramos esta ventana y volvemos a la tabla
         this.dispose();
-        FlatMTMaterialLighterIJTheme.setup();
         GestionarUsuario gestionar = new GestionarUsuario();
         gestionar.setLocationRelativeTo(null);
         gestionar.setVisible(true);      

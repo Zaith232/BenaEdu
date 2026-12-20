@@ -64,8 +64,7 @@ public final class Auditoria {
     public static synchronized void refrescarTabla(Connection con, String tabla) throws SQLException {
         try (var st = con.createStatement()) {
             for (String operacion : List.of("INSERT", "UPDATE", "DELETE")) {
-                String trigger = "benaedu_audit_" + java.util.UUID.nameUUIDFromBytes(
-                        (tabla + operacion).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString().replace("-", "");
+                String trigger = nombreTrigger(tabla, operacion);
                 st.executeUpdate("DROP TRIGGER IF EXISTS " + identificador(trigger));
             }
         }
@@ -109,7 +108,15 @@ public final class Auditoria {
                 while (rs.next()) tablas.add(new String[]{rs.getString(1), rs.getString(2)});
             }
         }
+        // Una sola consulta de disparadores: revisarlos tabla por tabla hacía lento cada inicio de sesión.
+        Set<String> existentes = new java.util.HashSet<>();
+        try (var ps = con.prepareStatement("SELECT TRIGGER_NAME FROM information_schema.TRIGGERS "
+                + "WHERE TRIGGER_SCHEMA=DATABASE() AND TRIGGER_NAME LIKE 'benaedu!_audit!_%' ESCAPE '!'");
+                var rs = ps.executeQuery()) {
+            while (rs.next()) existentes.add(rs.getString(1));
+        }
         for (String[] tabla : tablas) {
+            if (List.of("INSERT", "UPDATE", "DELETE").stream().allMatch(op -> existentes.contains(nombreTrigger(tabla[0], op)))) continue;
             List<Columna> columnas = new ArrayList<>();
             try (var ps = con.prepareStatement("SELECT COLUMN_NAME, DATA_TYPE, COLUMN_KEY FROM information_schema.COLUMNS "
                     + "WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? ORDER BY ORDINAL_POSITION")) {
@@ -119,13 +126,8 @@ public final class Auditoria {
                 }
             }
             for (String operacion : List.of("INSERT", "UPDATE", "DELETE")) {
-                String trigger = "benaedu_audit_" + java.util.UUID.nameUUIDFromBytes(
-                        (tabla[0] + operacion).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString().replace("-", "");
-                try (var ps = con.prepareStatement("SELECT 1 FROM information_schema.TRIGGERS "
-                        + "WHERE TRIGGER_SCHEMA=DATABASE() AND TRIGGER_NAME=?")) {
-                    ps.setString(1, trigger);
-                    try (var rs = ps.executeQuery()) { if (rs.next()) continue; }
-                }
+                String trigger = nombreTrigger(tabla[0], operacion);
+                if (existentes.contains(trigger)) continue;
                 String fila = "DELETE".equals(operacion) ? "OLD" : "NEW";
                 String antes = "INSERT".equals(operacion) ? "NULL" : json(columnas, "OLD");
                 String despues = "DELETE".equals(operacion) ? "NULL" : json(columnas, "NEW");
@@ -154,6 +156,11 @@ public final class Auditoria {
                 }
             }
         }
+    }
+
+    private static String nombreTrigger(String tabla, String operacion) {
+        return "benaedu_audit_" + java.util.UUID.nameUUIDFromBytes(
+                (tabla + operacion).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString().replace("-", "");
     }
 
     private static boolean secreto(Columna columna) {
