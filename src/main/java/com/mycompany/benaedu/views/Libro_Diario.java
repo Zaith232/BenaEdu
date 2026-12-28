@@ -345,9 +345,7 @@ private void mostrarDialogoLibroDiario() {
             JOptionPane.showMessageDialog(dialogo, "Extrayendo pólizas y organizando Libro de Diario... (Simulación)");
         });
 
-        btnImprimir.addActionListener(e -> {
-            JOptionPane.showMessageDialog(dialogo, "Enviando Libro de Diario a la impresora... (Simulación)");
-        });
+        btnImprimir.addActionListener(e -> VentanaImpresion.mostrar(dialogo, "Libro de Diario", tblDiario.getModel()));
 
         // --- 5. MOSTRAR ---
         dialogo.setLocationRelativeTo(this);

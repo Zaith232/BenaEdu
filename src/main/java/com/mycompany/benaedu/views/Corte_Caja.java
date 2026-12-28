@@ -10,7 +10,6 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Window;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -589,9 +588,6 @@ private String usuarioLogueado = "Admin";
             }
 
             try {
-                PrinterJob job = PrinterJob.getPrinterJob();
-                job.setJobName("Corte de Caja - " + cajeroNombreReporte);
-
                 SimpleDateFormat sdfDia = new SimpleDateFormat("dd/MM/yyyy");
                 String fIniTxt = txtFecIni.getDate() != null ? sdfDia.format(txtFecIni.getDate()) : "";
                 String fFinTxt = txtFecFin.getDate() != null ? sdfDia.format(txtFecFin.getDate()) : "";
@@ -599,7 +595,7 @@ private String usuarioLogueado = "Admin";
                 String horaHoy = new SimpleDateFormat("HH:mm:ss").format(new Date());
                 String cicloTxt = txtCiclo.getText().trim();
 
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 18;
                     int totalPaginas = (int) Math.ceil((double) listaReporte.size() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -746,12 +742,9 @@ private String usuarioLogueado = "Admin";
                     }
 
                     return Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Corte de caja enviado a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Corte de Caja - " + cajeroNombreReporte, documento, modDetalle);
 
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error durante la impresión: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

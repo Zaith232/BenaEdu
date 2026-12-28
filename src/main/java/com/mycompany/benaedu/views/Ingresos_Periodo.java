@@ -11,7 +11,6 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.io.File;
 import java.io.FileWriter;
 import java.sql.Connection;
@@ -491,10 +490,7 @@ private void construirInterfazIngresosPeriodo() {
             }
 
             try {
-                PrinterJob job = PrinterJob.getPrinterJob();
-                job.setJobName("Reporte de Ingresos por Período");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 28;
                     int totalPaginas = (int) Math.ceil((double) modIngresos.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -550,12 +546,9 @@ private void construirInterfazIngresosPeriodo() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Reporte de ingresos enviado a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Reporte de Ingresos por Período", documento, modIngresos);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

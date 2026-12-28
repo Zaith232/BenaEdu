@@ -1,6 +1,7 @@
 com\mycompany\benaedu\views\Cancela_Contabilizacion_Deposito$1.class
 com\mycompany\benaedu\views\Registro_Depositos$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Resumen_Inscripciones$1BuscadorFlotante.class
+com\mycompany\benaedu\views\Favoritos.class
 com\mycompany\benaedu\services\ArchivoReferenciasBancarias.class
 com\mycompany\benaedu\views\Factores_Convercion_Unidad$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Centros_costos$9.class
@@ -9,6 +10,7 @@ com\mycompany\benaedu\views\Cobranza_Escolar$5.class
 com\mycompany\benaedu\views\Generar_Referencias_Bancarias.class
 com\mycompany\benaedu\views\Facturas_Proveedores.class
 com\mycompany\benaedu\Dashboard$6.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar$4.class
 com\mycompany\benaedu\views\Interfase_Bancaria_BCM$2.class
 com\mycompany\benaedu\views\Impresion_Facturas.class
 com\mycompany\benaedu\views\Detalle_Conceptos_Pagos$1BuscadorFlotante$1.class
@@ -44,6 +46,7 @@ com\mycompany\benaedu\views\Catalogo_Empleados.class
 com\mycompany\benaedu\views\Consulta_Pagos$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Ingresos_Periodo$1BuscadorFlotante$2.class
 com\mycompany\benaedu\SesionUsuario.class
+com\mycompany\benaedu\views\Alumnos_Con_Adeudo$3.class
 com\mycompany\benaedu\views\Grupos_Conceptos.class
 com\mycompany\benaedu\views\Companias$1BuscadorFlotante$2.class
 com\mycompany\benaedu\services\ArchivoBcm.class
@@ -53,6 +56,7 @@ com\mycompany\benaedu\views\Resultado_Grupo.class
 com\mycompany\benaedu\views\Generar_Referencias_Bancarias$2.class
 com\mycompany\benaedu\views\Cobranza_Escolar.class
 com\mycompany\benaedu\views\Registro_Depositos$1BuscadorFlotante$1.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar$2.class
 com\mycompany\benaedu\db\PermisosUsuario.class
 com\mycompany\benaedu\views\Alumnos_Becados$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Libro_Mayor$1BuscadorFlotante$2.class
@@ -79,13 +83,16 @@ com\mycompany\benaedu\views\Poliza_Diario$1.class
 com\mycompany\benaedu\views\Reeimpresion_Recibos$ConceptoItem.class
 com\mycompany\benaedu\RestablecerContraseña$1.class
 com\mycompany\benaedu\views\Cobranza_Escolar$1BuscadorFlotante.class
+com\mycompany\benaedu\views\Cobranza_Escolar$7.class
 com\mycompany\benaedu\views\Catalogo_Cuentas$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Catalogo_Cuentas_Bancarias$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Principal.class
 com\mycompany\benaedu\db\Auditoria$Cambio.class
 com\mycompany\benaedu\views\FEL_Global$1BuscadorFlotante$2.class
+com\mycompany\benaedu\views\Cobranza_Escolar$PlanInscripcion.class
 com\mycompany\benaedu\views\Alumnos_Becados$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Auxiliar_Movimientos$1BuscadorFlotante$2.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar$Filtro.class
 com\mycompany\benaedu\views\Reeimpresion_Recibos$ReciboData.class
 com\mycompany\benaedu\views\Resultado_Grupo$1.class
 com\mycompany\benaedu\views\Cobranza_Escolar$1BuscadorFlotante$3.class
@@ -94,6 +101,7 @@ com\mycompany\benaedu\views\Impresion_Facturas$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Conceptos_Escolares$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Alumnos_Becados$1.class
 com\mycompany\benaedu\views\Catalogo_Alumnos$3.class
+com\mycompany\benaedu\views\Alumnos_Con_Adeudo$2.class
 com\mycompany\benaedu\CrearUsuarios$2.class
 com\mycompany\benaedu\views\Consulta_Pagos$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\FEL$1BuscadorFlotante.class
@@ -175,6 +183,7 @@ com\mycompany\benaedu\views\Reeimpresion_Facturas$1BuscadorFlotante.class
 com\mycompany\benaedu\services\ArchivoBcm$Movimiento.class
 com\mycompany\benaedu\views\Resultado_Grupo$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Corte_Caja$1BuscadorFlotante$3.class
+com\mycompany\benaedu\views\Alumnos_Con_Adeudo.class
 com\mycompany\benaedu\views\Planes_Pago$2.class
 com\mycompany\benaedu\views\Cancela_Contabilizacion_Corte$1.class
 com\mycompany\benaedu\add\DialogoCompania.class
@@ -184,6 +193,7 @@ com\mycompany\benaedu\views\Resumen_Inscripciones$1.class
 com\mycompany\benaedu\views\Becas_Convenio$2.class
 com\mycompany\benaedu\services\ReferenciasBancarias$Filtro.class
 com\mycompany\benaedu\views\Corte_Caja$1BuscadorFlotante$2.class
+com\mycompany\benaedu\views\VentanaImpresion.class
 com\mycompany\benaedu\views\Companias.class
 com\mycompany\benaedu\views\Cancelacion_Recibos.class
 com\mycompany\benaedu\views\Resumen_Alumnos_No_Inscritos$1BuscadorFlotante$3.class
@@ -207,6 +217,7 @@ com\mycompany\benaedu\views\Resumen_Alumnos_No_Inscritos$2.class
 com\mycompany\benaedu\views\Cancelacion_Recibos$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Estado_Resultados.class
 com\mycompany\benaedu\views\Catalogo_Empleados$1.class
+com\mycompany\benaedu\views\FormatoPolizas.class
 com\mycompany\benaedu\views\Balanza_Comprobacion$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Cobranza_Escolar$PagoImpresion.class
 com\mycompany\benaedu\views\Catalogo_Empleados$1BuscadorFlotante$1.class
@@ -228,6 +239,7 @@ com\mycompany\benaedu\views\Resumen_Conceptos_Pagados$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Ingresos_Periodo$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Catalogo_Cuentas$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Ejercicio_Fiscal$1BuscadorFlotante$2.class
+com\mycompany\benaedu\views\FormatoPolizas$Filtro.class
 com\mycompany\benaedu\views\Estado_Cuenta_Detallado$1.class
 com\mycompany\benaedu\views\Becas_Convenio.class
 com\mycompany\benaedu\views\Interfase_Bancaria_BCM$3.class
@@ -243,16 +255,19 @@ com\mycompany\benaedu\views\Conceptos_Escolares$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Libro_Mayor$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Grados_Escolares$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Cancelacion_Recibos$1.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar$3.class
 com\mycompany\benaedu\views\Libro_Mayor$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Cobranza_Escolar$4.class
 com\mycompany\benaedu\views\Estado_Resultados$1BuscadorFlotante$3.class
 com\mycompany\benaedu\Dashboard$5.class
 com\mycompany\benaedu\views\FEL.class
 com\mycompany\benaedu\db\Auditoria$Columna.class
+com\mycompany\benaedu\views\FormatoPolizas$Clase.class
 com\mycompany\benaedu\views\Reeimpresion_Recibos.class
 com\mycompany\benaedu\views\Cobranza_Escolar$6.class
 com\mycompany\benaedu\views\Consulta_Pagos.class
 com\mycompany\benaedu\views\Clasificaciones.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar.class
 com\mycompany\benaedu\views\Libro_Diario$1BuscadorFlotante$2.class
 com\mycompany\benaedu\SesionUsuario$Identidad.class
 com\mycompany\benaedu\views\Factores_Convercion_Unidad$1BuscadorFlotante$1.class
@@ -272,6 +287,7 @@ com\mycompany\benaedu\views\Cancelacion_Conceptos$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Catalogo_Tipo_Alumno.class
 com\mycompany\benaedu\views\Conceptos_Escolares.class
 com\mycompany\benaedu\views\Interfase_Bancaria_BCM$Opcion.class
+com\mycompany\benaedu\views\Alumnos_Con_Adeudo$1.class
 com\mycompany\benaedu\views\Tipo_Proveedor.class
 com\mycompany\benaedu\views\Captura_Polizas$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Libro_Mayor$1BuscadorFlotante$1.class
@@ -280,6 +296,7 @@ com\mycompany\benaedu\views\Balanza_Comprobacion$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Consulta_Pagos$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Impresion_Facturas$1.class
 com\mycompany\benaedu\views\Centros_costos$5.class
+com\mycompany\benaedu\views\FormatoPolizas$Renglon.class
 com\mycompany\benaedu\views\Ciclos_Escolares$1.class
 com\mycompany\benaedu\views\Auxiliar_Movimientos$2.class
 com\mycompany\benaedu\Dashboard$2.class
@@ -297,14 +314,17 @@ com\mycompany\benaedu\views\Catalogo_Tipo_Alumno$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Cobranza_Escolar$2.class
 com\mycompany\benaedu\views\Libro_Diario$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Companias$1BuscadorFlotante.class
+com\mycompany\benaedu\views\Recibos_Pendientes_Facturar$1.class
 com\mycompany\benaedu\views\Procesa_Referencias_Bancarias$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Impresion_Poliza$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Catalogo_Tipo_Alumno$1.class
+com\mycompany\benaedu\views\Alumnos_Con_Adeudo$Filtro.class
 com\mycompany\benaedu\views\Interfase_Bancaria_BCM$5.class
 com\mycompany\benaedu\EditarUsuario$RoundedPanelBorder.class
 com\mycompany\benaedu\views\Tipos_Impuestos$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Catalogo_Cuentas_Bancarias$2.class
 com\mycompany\benaedu\RestablecerContraseña.class
+com\mycompany\benaedu\views\FormatoPolizas$Documento.class
 com\mycompany\benaedu\services\InterfaseBcm$Configuracion.class
 com\mycompany\benaedu\views\Catalogo_Cuentas_Bancarias$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\Conceptos_Escolares$1BuscadorFlotante.class
@@ -324,10 +344,12 @@ com\mycompany\benaedu\views\Alumnos_Becados.class
 com\mycompany\benaedu\db\Auditoria.class
 com\mycompany\benaedu\Dashboard$4.class
 com\mycompany\benaedu\views\Consulta_Pagos$1.class
+com\mycompany\benaedu\views\VentanaImpresion$Hoja.class
 com\mycompany\benaedu\views\Catalogo_Tipo_Gastos.class
 com\mycompany\benaedu\views\Planes_Pago$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Tipos_Impuestos$1BuscadorFlotante.class
 com\mycompany\benaedu\views\Subclasificaciones.class
+com\mycompany\benaedu\views\Cobranza_Escolar$ConceptoCatalogo.class
 com\mycompany\benaedu\views\Impresion_Poliza$1BuscadorFlotante$2.class
 com\mycompany\benaedu\views\Cancelacion_Recibos$2.class
 com\mycompany\benaedu\views\Cobranza_Escolar$3.class
@@ -358,6 +380,7 @@ com\mycompany\benaedu\views\Estado_Cuenta_Detallado$1BuscadorFlotante$1.class
 com\mycompany\benaedu\views\EstiloContenido.class
 com\mycompany\benaedu\views\Generar_Referencias_Bancarias$5.class
 com\mycompany\benaedu\views\Grados_Escolares$1.class
+com\mycompany\benaedu\views\Cobranza_Escolar$1CargoInsertado.class
 com\mycompany\benaedu\views\Planes_Pago$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Catalogo_Cuentas_Bancarias$1BuscadorFlotante$3.class
 com\mycompany\benaedu\views\Catalogo_Tipo_Alumno$2.class

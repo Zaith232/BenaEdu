@@ -85,11 +85,13 @@ public final class PermisosUsuario {
             new Apartado("Escolar / 50 Reportes", "Detalle de Conceptos Pagados", false),
             new Apartado("Escolar / 50 Reportes", "Imprime Alumnos Becados", false),
             new Apartado("Escolar / 50 Reportes", "Ingresos por Periodo", false),
+            new Apartado("Escolar / 50 Reportes", "Alumnos con Adeudo", false),
             new Apartado("Escolar / 80 Utilerías", "Procesa Referencias Bancarias BCM", false),
             new Apartado("Escolar / 80 Utilerías", "Generar Referencias Bancarias", false),
             new Apartado("Escolar / 80 Utilerías", "Interfase Bancaria BCM", false),
             new Apartado("Escolar / 80 Utilerías", "Interfase Factura FEL", false),
             new Apartado("Escolar / 80 Utilerías", "Interfase Factura Global FEL", false),
+            new Apartado("Escolar / 80 Utilerías", "Recibos Pendientes de Facturar", false),
             new Apartado("Escolar / 80 Utilerías", "Subclasificaciones", false)
     );
 
@@ -108,20 +110,60 @@ public final class PermisosUsuario {
         return Set.copyOf(ids);
     }
 
-    /** Agrega una columna nullable; null conserva los accesos anteriores a esta función.
+    /** Agrega las columnas nullable de permisos y favoritos; null conserva los accesos anteriores.
      * @param con conexión al sistema
-     * @return verdadero si se agregó la columna
+     * @return verdadero si se agregó alguna columna
      * @throws SQLException si faltan permisos ALTER
      */
     public static boolean instalar(Connection con) throws SQLException {
-        try (var ps = con.prepareStatement("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() "
-                + "AND TABLE_NAME='users' AND COLUMN_NAME='benaedu_apartados'"); var rs = ps.executeQuery()) {
-            if (rs.next()) return false;
+        boolean agregada = false;
+        for (String columna : List.of("benaedu_apartados", "benaedu_favoritos")) {
+            try (var ps = con.prepareStatement("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() "
+                    + "AND TABLE_NAME='users' AND COLUMN_NAME=?")) {
+                ps.setString(1, columna);
+                try (var rs = ps.executeQuery()) { if (rs.next()) continue; }
+            }
+            try (var st = con.createStatement()) {
+                st.executeUpdate("ALTER TABLE users ADD COLUMN " + columna + " TEXT NULL");
+            }
+            agregada = true;
         }
-        try (var st = con.createStatement()) {
-            st.executeUpdate("ALTER TABLE users ADD COLUMN benaedu_apartados TEXT NULL");
+        return agregada;
+    }
+
+    /** Carga los favoritos del usuario de la sesión, en el orden en que los agregó.
+     * @param con conexión al sistema
+     * @return identificadores guardados, incluso de apartados cuyo permiso se retiró
+     * @throws SQLException si el usuario ya no existe o falla la consulta
+     */
+    public static Set<String> cargarFavoritos(Connection con) throws SQLException {
+        try (var ps = con.prepareStatement("SELECT benaedu_favoritos FROM users WHERE nombre_usuario=?")) {
+            ps.setString(1, SesionUsuario.usuario());
+            try (var rs = ps.executeQuery()) {
+                if (!rs.next()) throw new SQLException("El usuario ya no existe.");
+                String guardados = rs.getString(1);
+                return guardados == null || guardados.isEmpty() ? new LinkedHashSet<>()
+                        : new LinkedHashSet<>(List.of(guardados.split("\\n")));
+            }
         }
-        return true;
+    }
+
+    /** Agrega el apartado a los favoritos de la sesión o lo quita si ya estaba.
+     * @param con conexión al sistema
+     * @param apartado etiqueta del apartado
+     * @return favoritos después del cambio
+     * @throws SQLException si el usuario ya no existe o no se puede guardar
+     */
+    public static Set<String> alternarFavorito(Connection con, String apartado) throws SQLException {
+        Set<String> favoritos = cargarFavoritos(con);
+        String id = identificador(apartado);
+        if (!favoritos.remove(id)) favoritos.add(id);
+        try (var ps = con.prepareStatement("UPDATE users SET benaedu_favoritos=? WHERE nombre_usuario=?")) {
+            ps.setString(1, favoritos.isEmpty() ? null : String.join("\n", favoritos));
+            ps.setString(2, SesionUsuario.usuario());
+            ps.executeUpdate();
+        }
+        return favoritos;
     }
 
     /** Convierte las cuentas anteriores conservando sus permisos y admite el nuevo rol en columnas ENUM.

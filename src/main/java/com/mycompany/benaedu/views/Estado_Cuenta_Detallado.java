@@ -6,7 +6,6 @@ package com.mycompany.benaedu.views;
 import com.mycompany.benaedu.db.ConDB;
 import java.awt.Graphics2D;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -437,10 +436,7 @@ public class Estado_Cuenta_Detallado extends javax.swing.JPanel {
             }
 
             try {
-                PrinterJob job = PrinterJob.getPrinterJob();
-                job.setJobName("Estado de Cuenta Detallado");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 25;
                     int totalPaginas = (int) Math.ceil((double) modDetalle.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -498,12 +494,9 @@ public class Estado_Cuenta_Detallado extends javax.swing.JPanel {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Estado de cuenta enviado a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Estado de Cuenta Detallado", documento, modDetalle);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

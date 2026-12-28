@@ -121,6 +121,13 @@ password=$appPassword
 "@ | Set-Content -LiteralPath $configFile -Encoding Ascii
     Remove-Variable rootPassword, appPassword
 } else {
+    # Desinstalar quita el servicio pero conserva los datos: al reinstalar se vuelve a registrar.
+    if (!(Get-Service -Name $ServiceName -ErrorAction SilentlyContinue)) {
+        $ini = Join-Path $DataRoot 'data\my.ini'
+        if (!(Test-Path -LiteralPath $ini)) { throw "Falta la configuración de la base conservada: $ini" }
+        & (Join-Path $dbBin 'mysqld.exe') --install $ServiceName "--defaults-file=$ini"
+        if ($LASTEXITCODE -ne 0) { throw "No se pudo registrar el servicio MariaDB (código $LASTEXITCODE)." }
+    }
     $service = Get-Service -Name $ServiceName -ErrorAction Stop
     if ($service.Status -ne 'Running') { Start-Service -Name $ServiceName }
 }

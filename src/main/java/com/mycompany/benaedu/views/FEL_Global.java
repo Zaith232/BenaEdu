@@ -382,7 +382,8 @@ private void construirInterfazFELGlobal() {
                         "r.NREC, r.TREC, r.FREC, r.NCPTO, r.DCPTO, r.IPAGMN " +
                         "FROM tesralu r " +
                         "LEFT JOIN tesalum a ON r.MAT = a.MAT " +
-                        "WHERE (r.FFAC IS NULL OR r.FFAC = '') AND r.IPAGMN > 0 "
+                        "WHERE (r.FFAC IS NULL OR r.FFAC = '') AND r.IPAGMN > 0 " +
+                        "AND r.TREC = 'RO' " // Los RP no se facturan.
                     );
 
                     if (!cia.isEmpty()) sql.append(" AND r.CIA = ?");
@@ -481,7 +482,7 @@ private void construirInterfazFELGlobal() {
                         psFact.close();
 
                         // 2. Actualizar recibos en tesralu
-                        String sqlUpdRec = "UPDATE tesralu SET FFAC = ?, NFAC = ?, TFAC = ? WHERE CIA = ? AND NREC = ?";
+                        String sqlUpdRec = "UPDATE tesralu SET FFAC = ?, NFAC = ?, TFAC = ? WHERE CIA = ? AND NREC = ? AND TREC = ?";
                         PreparedStatement psUpdRec = con.prepareStatement(sqlUpdRec);
 
                         for (int r = 0; r < modRecibos.getRowCount(); r++) {
@@ -493,6 +494,7 @@ private void construirInterfazFELGlobal() {
                                 psUpdRec.setString(3, serie);
                                 psUpdRec.setString(4, cia);
                                 psUpdRec.setString(5, nrec);
+                                psUpdRec.setString(6, modRecibos.getValueAt(r, 7).toString()); // El folio se repite entre RO y RP.
                                 psUpdRec.addBatch();
                             }
                         }

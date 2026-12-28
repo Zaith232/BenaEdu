@@ -370,13 +370,7 @@ public class Generar_Referencias_Bancarias extends JPanel {
     }
 
     private void imprimirVerificadas() {
-        try {
-            java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-            java.awt.print.PageFormat pagina = job.defaultPage();
-            pagina.setOrientation(java.awt.print.PageFormat.PORTRAIT);
-            job.setPrintable(ficha(true), pagina);
-            if (job.printDialog()) job.print();
-        } catch (java.awt.print.PrinterException ex) { error(ex); }
+        VentanaImpresion.mostrar(this, "Referencias Bancarias", ficha(true), modelo);
     }
 
     private void guardar() {

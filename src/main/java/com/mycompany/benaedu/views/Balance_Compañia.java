@@ -242,9 +242,7 @@ private void mostrarDialogoBalance() {
             JOptionPane.showMessageDialog(dialogo, "Exportando Balance a Excel (.xlsx)... (Simulación)");
         });
 
-        btnImprimir.addActionListener(e -> {
-            JOptionPane.showMessageDialog(dialogo, "Enviando Balance a la impresora... (Simulación)");
-        });
+        btnImprimir.addActionListener(e -> VentanaImpresion.mostrar(dialogo, "Balance por Compañía", tblBalance.getModel()));
 
         // --- 5. MOSTRAR ---
         dialogo.setLocationRelativeTo(this);

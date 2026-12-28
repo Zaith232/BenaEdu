@@ -6,7 +6,6 @@ package com.mycompany.benaedu;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import com.mycompany.benaedu.views.Companias;
-import com.mycompany.benaedu.views.Principal;
 import com.mycompany.benaedu.views.Centros_costos;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -32,6 +31,11 @@ private String usuarioCodigo = "Admin"; // Guarda el alias de login
     private int indiceSeleccionadoBusqueda = -1;
     private final java.util.Map<javax.swing.JButton, javax.swing.JScrollPane> ramasMenu = new java.util.LinkedHashMap<>();
     private java.util.Set<String> apartadosPermitidos = java.util.Set.of();
+    private java.util.Set<String> favoritos = java.util.Set.of();
+    private String apartadoEnCurso; // opción del menú que se está abriendo
+    private String apartadoActual; // opción visible; null en el Dashboard
+    private final javax.swing.JButton btnDashboard = new javax.swing.JButton("★   Dashboard");
+    private final javax.swing.JButton btnFavorito = new javax.swing.JButton();
     private final javax.swing.JButton btnModo = new javax.swing.JButton();
     private final javax.swing.JButton btnSalir = new javax.swing.JButton();
     private final javax.swing.JPanel filaModo = new javax.swing.JPanel(new java.awt.BorderLayout(8, 0));
@@ -47,11 +51,12 @@ private String usuarioCodigo = "Admin"; // Guarda el alias de login
     AplicarDiseñoPersonalizado();
     configurarFechaYHora();
     configurarMensajeBienvenida();
-    initContent();
+    configurarFavoritos();
 
     configurarMenuGeneral();
     configurarMenuContabilidad();
     configurarMenuEscolar();
+    initContent();
 
     configurarBuscador();
 
@@ -223,7 +228,7 @@ public String getUsuarioCodigo() {
 
     private void actualizarLayoutMenu() {
         configurarLayoutMenu(jpMenu, new javax.swing.JLabel[]{lblLogo, jLabel1, jLabel2, jLabel3},
-                new javax.swing.JComponent[]{btnInfoMaestra, btnTransacciones, btnEscolar, filaModo}, ramasMenu);
+                new javax.swing.JComponent[]{btnDashboard, btnInfoMaestra, btnTransacciones, btnEscolar, filaModo}, ramasMenu);
     }
 
     /** Distribuye encabezado, botones y rama abierta sin superponer componentes. */
@@ -248,7 +253,7 @@ public String getUsuarioCodigo() {
             javax.swing.JScrollPane rama = ramasMenu.get(botones[i]);
             if (rama != null) {
                 columnas.addComponent(rama, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
-                int alto = Math.max(56, Math.min(360, jpMenu.getHeight() - 437));
+                int alto = Math.max(56, Math.min(360, jpMenu.getHeight() - 263 - 58 * botones.length));
                 filas.addComponent(rama, javax.swing.GroupLayout.PREFERRED_SIZE, alto, javax.swing.GroupLayout.PREFERRED_SIZE);
             }
         }
@@ -283,10 +288,64 @@ public String getUsuarioCodigo() {
     private void ejecutarApartado(String nombre, Runnable accion) {
         try (var con = com.mycompany.benaedu.db.ConDB.getConnection()) {
             com.mycompany.benaedu.db.PermisosUsuario.exigirAcceso(con, nombre);
+            apartadoEnCurso = nombre;
             accion.run();
         } catch (Exception ex) {
             javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Acceso al apartado", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } finally {
+            apartadoEnCurso = null;
         }
+    }
+
+    private void configurarFavoritos() {
+        estilizarBotonMenu(btnDashboard);
+        btnDashboard.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.BOLD, 14)); // Segoe UI no incluye la estrella
+        btnDashboard.setToolTipText("Ver mis vistas favoritas");
+        btnDashboard.getAccessibleContext().setAccessibleName("Dashboard");
+        btnDashboard.addActionListener(e -> initContent());
+
+        btnFavorito.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.PLAIN, 14));
+        btnFavorito.setForeground(javax.swing.UIManager.getColor("BenaEdu.enlace"));
+        btnFavorito.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        btnFavorito.addActionListener(e -> alternarFavorito(apartadoActual));
+        // Va junto al buscador: en la fila del título, su ancho empujaría la fecha fuera de la ventana.
+        javax.swing.JPanel fila = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+        fila.setOpaque(false);
+        ((javax.swing.GroupLayout) background.getLayout()).replace(imgSearch, fila);
+        fila.add(imgSearch);
+        fila.add(javax.swing.Box.createHorizontalStrut(24));
+        fila.add(btnFavorito);
+        actualizarBotonFavorito();
+        fila.setMaximumSize(new java.awt.Dimension(Short.MAX_VALUE, btnFavorito.getPreferredSize().height));
+    }
+
+    private void actualizarBotonFavorito() {
+        boolean esFavorito = apartadoActual != null
+                && favoritos.contains(com.mycompany.benaedu.db.PermisosUsuario.identificador(apartadoActual));
+        btnFavorito.setText(esFavorito ? "★ Quitar de favoritos" : "☆ Agregar a favoritos");
+        btnFavorito.setVisible(apartadoActual != null);
+    }
+
+    private void alternarFavorito(String nombre) {
+        try (var con = com.mycompany.benaedu.db.ConDB.getConnection()) {
+            favoritos = com.mycompany.benaedu.db.PermisosUsuario.alternarFavorito(con, nombre);
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Favoritos", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+        actualizarBotonFavorito();
+    }
+
+    /** Relaciona los favoritos con las opciones autorizadas; omite los que ya no tienen permiso. */
+    static java.util.Map<String, String> vistasFavoritas(java.util.Set<String> favoritos, java.util.Set<String> opciones) {
+        java.util.Map<String, String> vistas = new java.util.LinkedHashMap<>();
+        for (String id : favoritos) {
+            for (String nombre : opciones) {
+                if (!com.mycompany.benaedu.db.PermisosUsuario.identificador(nombre).equals(id)) continue;
+                com.mycompany.benaedu.db.PermisosUsuario.APARTADOS.stream().filter(a -> a.id().equals(id)).findFirst()
+                        .ifPresent(a -> vistas.put(nombre, a.grupo().split(" / ")[0]));
+            }
+        }
+        return vistas;
     }
 
     private void configurarMenuGeneral() {
@@ -517,6 +576,8 @@ public String getUsuarioCodigo() {
         m50.add(iDetCon);
         m50.add(iAlumBec);
         m50.add(iIngPer);
+        javax.swing.JMenuItem iAdeudos = new javax.swing.JMenuItem("Alumnos con Adeudo");
+        m50.add(iAdeudos);
 
         // 80 - Utilerías (Nuevo)
         javax.swing.JMenuItem iProcRef = new javax.swing.JMenuItem("Procesa Referencias Bancarias BCM");
@@ -531,6 +592,8 @@ public String getUsuarioCodigo() {
         m80.add(iIntBcm);
         m80.add(iIntFel);
         m80.add(iIntFelGlobal);
+        javax.swing.JMenuItem iRecPen = new javax.swing.JMenuItem("Recibos Pendientes de Facturar");
+        m80.add(iRecPen);
         m80.add(iSubCla);
 
         menuEscolar.add(m10);
@@ -573,6 +636,7 @@ public String getUsuarioCodigo() {
         iDetCon.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Detalle_Conceptos_Pagos(), "Detalle de Conceptos Pagados"));
         iAlumBec.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Alumnos_Becados(), "Imprime Alumnos Becados")); // Acción nueva
         iIngPer.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Ingresos_Periodo(), "Ingresos por Periodo"));
+        iAdeudos.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Alumnos_Con_Adeudo(), "Alumnos con Adeudo"));
 
         // Acciones de Utilerías (Nuevas)
         iProcRef.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Procesa_Referencias_Bancarias(), "Procesa Referencias Bancarias BCM"));
@@ -580,6 +644,7 @@ public String getUsuarioCodigo() {
                 getUsuarioCodigo(), this::initContent), "Interfase Bancaria BCM"));
         iIntFel.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.FEL(), "Interfase Factura FEL"));
         iIntFelGlobal.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.FEL_Global(), "Interfase Factura Global FEL"));
+        iRecPen.addActionListener(e -> mostrarPanel(new com.mycompany.benaedu.views.Recibos_Pendientes_Facturar(), "Recibos Pendientes de Facturar"));
         configurarMenuArbol(btnEscolar, menuEscolar);
     }
 
@@ -638,22 +703,21 @@ public String getUsuarioCodigo() {
         lblMessage.setText(saludo + ", " + usuarioActual);
     }
 
+    /** Muestra el Dashboard con los favoritos vigentes del usuario. */
     private void initContent() {
-        Principal pl = new Principal();
-
-        // 1. ELIMINAR el tamaño fijo y la posición. El Layout se encargará de esto.
-        // pl.setSize(750,430); 
-        // pl.setLocation(0, 0);
-        // 2. FORZAR a jpContainer a usar BorderLayout para que el panel se expanda
         jpContainer.setLayout(new java.awt.BorderLayout());
+        try (var con = com.mycompany.benaedu.db.ConDB.getConnection()) {
+            favoritos = com.mycompany.benaedu.db.PermisosUsuario.cargarFavoritos(con);
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "Favoritos", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+        mostrarFavoritos();
+    }
 
-        // 3. Limpiar, agregar en el CENTRO, y recargar la vista
-        jpContainer.removeAll();
-        jpContainer.add(pl, java.awt.BorderLayout.CENTER);
-        jpContainer.revalidate();
-        jpContainer.repaint();
-
-        mostrarPanel(pl, "Principal");
+    private void mostrarFavoritos() {
+        mostrarPanel(new com.mycompany.benaedu.views.Favoritos(vistasFavoritas(favoritos, opcionesSistema.keySet()),
+                nombre -> opcionesSistema.get(nombre).run(),
+                nombre -> { alternarFavorito(nombre); mostrarFavoritos(); }), "Dashboard");
     }
 
     // Este método recibe cualquier JPanel y lo muestra en tu jpContainer
@@ -664,6 +728,8 @@ public String getUsuarioCodigo() {
         jpContainer.repaint();
 
         lblTitleInfo.setText(titulo);
+        apartadoActual = apartadoEnCurso;
+        actualizarBotonFavorito();
     }
 
     private void configurarBuscador() {

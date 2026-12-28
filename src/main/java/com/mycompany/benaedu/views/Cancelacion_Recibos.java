@@ -610,6 +610,8 @@ private void mostrarDialogoCancelacionRecibos(boolean modoEdicion) {
                                 throw new SQLException("No se pudo recalcular el concepto " + idConcepto + ".");
                             }
                         }
+                        // Sin el pago del ciclo completo, el mes vuelve a su importe normal.
+                        if (pagado == 0) Cobranza_Escolar.quitarAnualidad(con, ciaRecibo, ccRecibo, cicloRecibo, matricula, idConcepto);
                     }
                     cancelado = true;
                 } catch (Exception ex) {

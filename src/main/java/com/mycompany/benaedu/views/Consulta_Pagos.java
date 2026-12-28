@@ -376,10 +376,7 @@ private void construirInterfazConsultaPagos() {
             }
 
             try {
-                java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-                job.setJobName("Consulta de Pagos");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 25;
                     int totalPaginas = (int) Math.ceil((double) modConceptos.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -428,12 +425,9 @@ private void construirInterfazConsultaPagos() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return java.awt.print.Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Consulta de pagos enviada a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Consulta de Pagos", documento, modConceptos);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

@@ -373,9 +373,7 @@ private void mostrarDialogoLibroMayor() {
             JOptionPane.showMessageDialog(dialogo, "Agrupando movimientos a nivel de Mayor... (Simulación)");
         });
 
-        btnImprimir.addActionListener(e -> {
-            JOptionPane.showMessageDialog(dialogo, "Enviando el reporte del Libro Mayor a la impresora... (Simulación)");
-        });
+        btnImprimir.addActionListener(e -> VentanaImpresion.mostrar(dialogo, "Libro Mayor", tblMayor.getModel()));
 
         // --- 6. MOSTRAR ---
         dialogo.setLocationRelativeTo(this);

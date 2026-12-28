@@ -431,16 +431,13 @@ private void mostrarDialogoResumen() {
         }
 
         try {
-            java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-            job.setJobName("Reporte de Resumen de Inscripciones");
-
             String tituloReporte = rbResumen.isSelected() ? "RESUMEN DE INSCRIPCIONES" : "DETALLE DE ALUMNOS INSCRITOS";
             String ciaSel = cmbCia.getSelectedItem() != null ? cmbCia.getSelectedItem().toString() : "";
             String ccSel = cmbCC.getSelectedItem() != null ? cmbCC.getSelectedItem().toString() : "";
             String cicloSel = txtCiclo.getText().trim();
             String totalTexto = txtTotal.getText();
 
-            job.setPrintable((g, pf, pageIndex) -> {
+            java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                 int filasPorPagina = 28;
                 int totalPaginas = (int) Math.ceil((double) modResumen.getRowCount() / filasPorPagina);
                 if (totalPaginas == 0) totalPaginas = 1;
@@ -513,12 +510,9 @@ private void mostrarDialogoResumen() {
                 g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
 
                 return java.awt.print.Printable.PAGE_EXISTS;
-            });
+            };
 
-            if (job.printDialog()) {
-                job.print();
-                JOptionPane.showMessageDialog(dialogo, "Reporte de inscripciones impreso correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            }
+            VentanaImpresion.mostrar(dialogo, "Reporte de Resumen de Inscripciones", documento, modResumen);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(dialogo, "Error al enviar a la impresora: " + ex.getMessage(), "Error de Impresión", JOptionPane.ERROR_MESSAGE);
         }

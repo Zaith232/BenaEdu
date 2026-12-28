@@ -81,6 +81,22 @@ public final class PermisosUsuarioTest {
                     throw new AssertionError("Se otorgó historial a un cajero");
                 } catch (IllegalArgumentException esperada) { }
                 exigir(PermisosUsuario.cargarSesion(con).size() == PermisosUsuario.APARTADOS.size(), "El administrador perdió acceso completo");
+                SesionUsuario.iniciar("cajero2", "Cajero");
+                exigir(PermisosUsuario.cargarFavoritos(con).isEmpty(), "Un usuario nuevo ya tenía favoritos");
+                PermisosUsuario.alternarFavorito(con, "Imprime Alumnos Becados");
+                PermisosUsuario.alternarFavorito(con, "Corte de Caja");
+                SesionUsuario.iniciar("admin", "Administrador");
+                exigir(PermisosUsuario.cargarFavoritos(con).isEmpty(), "Los favoritos se mezclaron entre usuarios");
+                PermisosUsuario.guardar(con, "cajero2", "cajero3", "nuevo@example.com", "Cajero", Set.of(becados));
+                SesionUsuario.iniciar("cajero3", "Cajero");
+                exigir(java.util.List.copyOf(PermisosUsuario.cargarFavoritos(con)).equals(java.util.List.of(becados, "corte_de_caja")),
+                        "Editar al usuario perdió sus favoritos o su orden");
+                PermisosUsuario.alternarFavorito(con, "Imprime Alumnos Becados");
+                exigir(PermisosUsuario.cargarFavoritos(con).equals(Set.of("corte_de_caja")), "No se quitó solo el favorito elegido");
+                PermisosUsuario.alternarFavorito(con, "Corte de Caja");
+                exigir(PermisosUsuario.cargarFavoritos(con).isEmpty(), "No se quitó el último favorito");
+                st.executeUpdate("ALTER TABLE users DROP COLUMN benaedu_favoritos");
+                exigir(PermisosUsuario.instalar(con), "No se actualizó una instalación que ya tenía permisos");
                 SesionUsuario.iniciar("eliminado", "Cajero");
                 exigir(PermisosUsuario.cargarSesion(con).isEmpty(), "Se permitieron apartados de un usuario inexistente");
             } finally {

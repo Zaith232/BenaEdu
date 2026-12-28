@@ -425,10 +425,7 @@ private void construirInterfazEstadoResultados() {
             }
 
             try {
-                java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-                job.setJobName("Estado de Resultados");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 28;
                     int totalPaginas = (int) Math.ceil((double) modResultados.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -475,12 +472,9 @@ private void construirInterfazEstadoResultados() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return java.awt.print.Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Estado de Resultados enviado a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Estado de Resultados", documento, modResultados);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir reporte: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

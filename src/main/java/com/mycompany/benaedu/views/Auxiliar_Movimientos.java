@@ -377,10 +377,7 @@ private void construirInterfazAuxiliar() {
             }
 
             try {
-                java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-                job.setJobName("Auxiliar de Movimientos");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 25;
                     int totalPaginas = (int) Math.ceil((double) modAuxiliar.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -430,12 +427,9 @@ private void construirInterfazAuxiliar() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return java.awt.print.Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Auxiliar enviado a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Auxiliar de Movimientos", documento, modAuxiliar);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

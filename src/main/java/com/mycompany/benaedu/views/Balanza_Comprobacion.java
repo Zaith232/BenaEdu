@@ -386,10 +386,7 @@ private void construirInterfazBalanza() {
             }
 
             try {
-                java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-                job.setJobName("Balanza de Comprobación");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 28;
                     int totalPaginas = (int) Math.ceil((double) modBalanza.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -435,12 +432,9 @@ private void construirInterfazBalanza() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return java.awt.print.Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Balanza de Comprobación enviada a la impresora.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Balanza de Comprobación", documento, modBalanza);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir balanza: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

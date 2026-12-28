@@ -79,6 +79,14 @@ public final class DashboardMenuArbolTest {
                 throw new AssertionError("No se encontraron las opciones sin acentos o con texto parcial");
             }
 
+            var favoritas = Dashboard.vistasFavoritas(new java.util.LinkedHashSet<>(java.util.List.of(
+                    "corte_de_caja", "libro_mayor", "catalogo_de_companias")),
+                    java.util.Set.of("Catálogo de Compañías", "Corte de Caja", "Cobranza Escolar"));
+            if (!java.util.List.copyOf(favoritas.entrySet()).equals(java.util.List.of(
+                    java.util.Map.entry("Corte de Caja", "Escolar"), java.util.Map.entry("Catálogo de Compañías", "General")))) {
+                throw new AssertionError("El Dashboard no respeta el orden o los permisos de los favoritos: " + favoritas);
+            }
+
             arbol.setSize(258, 220);
             arbol.doLayout();
             var limites = arbol.getPathBounds(ruta);
@@ -110,10 +118,11 @@ public final class DashboardMenuArbolTest {
         };
         for (var etiqueta : encabezado) etiqueta.setForeground(java.awt.Color.WHITE);
         encabezado[1].setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 24));
-        JButton[] botones = {new JButton("General"), new JButton("Contabilidad"), new JButton("Escolar")};
+        JButton[] botones = {new JButton("General"), new JButton("Contabilidad"), new JButton("Escolar"),
+            new JButton("★   Dashboard"), new JButton("Modo oscuro")};
         String[] iconos = {"/HomeW.png", "/trasnsactionW.png", "/MenuBookW.png"};
         for (int i = 0; i < botones.length; i++) {
-            botones[i].setIcon(new javax.swing.ImageIcon(Dashboard.class.getResource(iconos[i])));
+            if (i < iconos.length) botones[i].setIcon(new javax.swing.ImageIcon(Dashboard.class.getResource(iconos[i])));
             botones[i].setIconTextGap(10);
             Dashboard.estilizarBotonMenu(botones[i]);
         }

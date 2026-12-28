@@ -229,9 +229,7 @@ private void mostrarDialogoPolizaDiario() {
             // Aquí iría tu lógica SQL para llenar la tabla
         });
 
-        btnImprimir.addActionListener(e -> {
-            JOptionPane.showMessageDialog(dialogo, "Enviando el reporte de Póliza de Diario a la impresora... (Simulación)");
-        });
+        btnImprimir.addActionListener(e -> VentanaImpresion.mostrar(dialogo, "Póliza de Diario", tblReporte.getModel()));
 
         // --- 5. MOSTRAR ---
         dialogo.setLocationRelativeTo(this);

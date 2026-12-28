@@ -240,15 +240,18 @@ private void mostrarDialogoImpresionPoliza() {
         lblNomCia.setBounds(210, 20, 250, 25);
         dialogo.add(lblNomCia);
         
+        java.util.Map<Object, String> nombresCia = new java.util.HashMap<>();
+        cmbCia.addActionListener(e -> lblNomCia.setText(nombresCia.get(cmbCia.getSelectedItem())));
         try {
             ConDB db = new ConDB();
             Connection con = db.Conectar();
             if (con != null) {
-                ResultSet rs = con.prepareStatement("SELECT CIA, NCIA FROM tmcias").executeQuery();
+                ResultSet rs = con.prepareStatement("SELECT CIA, NCIA FROM tmcias ORDER BY CIA").executeQuery();
                 while(rs.next()){ 
+                    nombresCia.put(rs.getString("CIA"), rs.getString("NCIA"));
                     cmbCia.addItem(rs.getString("CIA")); 
-                    lblNomCia.setText(rs.getString("NCIA")); // Toma la última o se puede atar al evento del combobox
                 }
+                cmbCia.setSelectedItem("12");
                 rs.close(); db.Cerrar();
             }
         } catch (Exception ex) {}
@@ -269,16 +272,22 @@ private void mostrarDialogoImpresionPoliza() {
 
         // Póliza Inicial / Final
         dialogo.add(new JLabel("Póliza Inicial")).setBounds(30, 90, 90, 25);
-        dialogo.add(new JTextField()).setBounds(130, 90, 130, 25);
+        JTextField txtDesde = new JTextField();
+        dialogo.add(txtDesde).setBounds(130, 90, 130, 25);
 
         dialogo.add(new JLabel("Póliza Final")).setBounds(300, 90, 80, 25);
-        dialogo.add(new JTextField()).setBounds(390, 90, 130, 25);
+        JTextField txtHasta = new JTextField();
+        dialogo.add(txtHasta).setBounds(390, 90, 130, 25);
 
         dialogo.add(new JLabel("Fecha Inicial")).setBounds(30, 125, 90, 25);
-        dialogo.add(new JTextField("04/06/2026")).setBounds(130, 125, 100, 25);
+        com.toedter.calendar.JDateChooser txtFecIni = new com.toedter.calendar.JDateChooser();
+        txtFecIni.setDateFormatString("dd/MM/yyyy");
+        dialogo.add(txtFecIni).setBounds(130, 125, 130, 25);
 
         dialogo.add(new JLabel("Fecha Final")).setBounds(300, 125, 80, 25);
-        dialogo.add(new JTextField("04/06/2026")).setBounds(390, 125, 100, 25);
+        com.toedter.calendar.JDateChooser txtFecFin = new com.toedter.calendar.JDateChooser();
+        txtFecFin.setDateFormatString("dd/MM/yyyy");
+        dialogo.add(txtFecFin).setBounds(390, 125, 130, 25);
 
         JCheckBox chkPagina = new JCheckBox("Imprimir una póliza por página");
         chkPagina.setBounds(30, 160, 250, 25);
@@ -291,7 +300,8 @@ private void mostrarDialogoImpresionPoliza() {
 
         // --- 2. SECCIÓN INFERIOR (Documento Original) ---
         dialogo.add(new JLabel("Documento Original")).setBounds(30, 215, 130, 25);
-        dialogo.add(new JTextField()).setBounds(160, 215, 120, 25);
+        JTextField txtDocumento = new JTextField();
+        dialogo.add(txtDocumento).setBounds(160, 215, 120, 25);
 
         // Opciones de Documento (Radio Buttons)
         JRadioButton rb1 = new JRadioButton("Factura de Venta"); rb1.setBounds(300, 205, 200, 20);
@@ -302,6 +312,13 @@ private void mostrarDialogoImpresionPoliza() {
 
         ButtonGroup bgDocs = new ButtonGroup();
         bgDocs.add(rb1); bgDocs.add(rb2); bgDocs.add(rb3); bgDocs.add(rb4); bgDocs.add(rb5);
+
+        // Las pólizas de ingresos y de almacén no guardan el folio del documento que las originó.
+        for (JRadioButton rb : new JRadioButton[]{rb1, rb2}) {
+            rb.setEnabled(false);
+            rb.setToolTipText("Las pólizas no guardan el número de este documento.");
+        }
+        rb3.setSelected(true);
 
         dialogo.add(rb1); dialogo.add(rb2); dialogo.add(rb3); dialogo.add(rb4); dialogo.add(rb5);
 
@@ -318,8 +335,42 @@ private void mostrarDialogoImpresionPoliza() {
         btnSalir.addActionListener(e -> dialogo.dispose());
 
         btnImprimir.addActionListener(e -> {
-            JOptionPane.showMessageDialog(dialogo, "Buscando pólizas y enviando formato a la impresora... (Simulación)");
-            dialogo.dispose();
+            String cia = (String) cmbCia.getSelectedItem();
+            if (cia == null) {
+                JOptionPane.showMessageDialog(dialogo, "Seleccione una compañía.", "Atención", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            String documento = txtDocumento.getText().trim();
+            FormatoPolizas.Documento tipoDocumento = documento.isEmpty() ? null
+                    : rb4.isSelected() ? FormatoPolizas.Documento.CHEQUE
+                    : rb5.isSelected() ? FormatoPolizas.Documento.PAGO_CLIENTE : FormatoPolizas.Documento.FACTURA_PROVEEDOR;
+            Integer desde, hasta;
+            try {
+                desde = txtDesde.getText().isBlank() ? null : Integer.valueOf(txtDesde.getText().trim());
+                hasta = txtHasta.getText().isBlank() ? desde : Integer.valueOf(txtHasta.getText().trim());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialogo, "El rango de pólizas debe ser numérico.", "Atención", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            if (tipoDocumento == null && hasta == null && txtFecIni.getDate() == null && txtFecFin.getDate() == null) {
+                JOptionPane.showMessageDialog(dialogo, "Indique un número de póliza, una fecha o un documento original.", "Atención", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            String tipo = txtTipoPol.getText().trim();
+            java.util.List<Object[]> filas;
+            try (Connection con = ConDB.getConnection()) {
+                filas = FormatoPolizas.consultar(con, new FormatoPolizas.Filtro(cia, tipo.isEmpty() ? null : tipo, desde, hasta,
+                        txtFecIni.getDate(), txtFecFin.getDate(), documento, tipoDocumento));
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(dialogo, "Error al consultar pólizas: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (filas.isEmpty()) {
+                JOptionPane.showMessageDialog(dialogo, "No se encontraron pólizas con esos criterios.", "Información", JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+            VentanaImpresion.mostrar(dialogo, "Impresión de Póliza",
+                    new FormatoPolizas(lblNomCia.getText(), filas, chkPagina.isSelected()), FormatoPolizas.modelo(filas));
         });
 
         // --- 5. MOSTRAR ---

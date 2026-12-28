@@ -70,6 +70,28 @@ public class FEL extends javax.swing.JPanel {
         return desde;
     }
 
+    /**
+     * Clave SAT de la forma de pago del recibo, tomada del catálogo IPAG ("28-TARJETA DEBITO" es 28).
+     * Si se pagó de varias formas, corresponde la de mayor importe.
+     */
+    static String formaPagoSat(Connection con, String cia, String nrec, String trec) throws SQLException {
+        String sql = "SELECT LEFT(m.DES, 2) FROM tespalu p JOIN tmclas m ON m.TBL = 'IPAG' AND m.CVE = p.FMAPAG "
+                + "WHERE p.CIA = ? AND p.NREC = ? AND p.TREC = ? AND COALESCE(p.MCAN, '') = '' AND m.DES REGEXP '^[0-9]{2}-' "
+                + "GROUP BY LEFT(m.DES, 2) ORDER BY SUM(p.IMPMN) DESC, 1 LIMIT 1";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, cia);
+            ps.setString(2, nrec);
+            ps.setString(3, trec);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new SQLException("El recibo " + trec + " " + nrec + " no tiene una forma de pago registrada. "
+                            + "Desmárquelo o corrija su pago; no se generó ninguna factura.");
+                }
+                return rs.getString(1);
+            }
+        }
+    }
+
     private static void bloquearFolios(Connection con, String cia, String serie) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("SELECT GET_LOCK(?, 10)")) {
             ps.setString(1, "benaedu.fel." + cia + "." + serie);
@@ -487,10 +509,11 @@ public class FEL extends javax.swing.JPanel {
                 Connection con = db.Conectar();
                 if (con != null) {
                     StringBuilder sql = new StringBuilder(
-                            "SELECT r.CIA, r.CC, r.CESC, r.MAT, r.NOMALU, r.NREC, r.TREC, r.FREC, r.CMON, r.IPAGMN, a.RFC "
+                            "SELECT r.CIA, r.CC, r.CESC, r.MAT, r.NOMALU, r.NREC, r.TREC, r.FREC, r.CMON, SUM(r.IPAGMN) AS IPAGMN, a.RFC "
                             + "FROM tesralu r "
                             + "LEFT JOIN tesalum a ON r.MAT = a.MAT "
                             + "WHERE (r.FFAC IS NULL OR r.FFAC = '' OR r.FFAC = '0000-00-00') "
+                            + "AND r.TREC = 'RO' AND COALESCE(r.MCAN, '') = '' " // Ni los RP ni los cancelados se facturan.
                     );
 
                     if (!cia.isEmpty()) {
@@ -506,7 +529,9 @@ public class FEL extends javax.swing.JPanel {
                         sql.append(" AND r.FREC BETWEEN ? AND ?");
                     }
 
-                    sql.append(" ORDER BY r.FREC DESC, r.NREC DESC");
+                    // tesralu guarda un renglón por concepto, pero se factura el recibo completo.
+                    sql.append(" GROUP BY r.CIA, r.CC, r.CESC, r.MAT, r.NOMALU, r.NREC, r.TREC, r.FREC, r.CMON, a.RFC"
+                            + " ORDER BY r.FREC DESC, r.NREC DESC");
 
                     PreparedStatement ps = con.prepareStatement(sql.toString());
                     int p = 1;
@@ -662,6 +687,15 @@ public class FEL extends javax.swing.JPanel {
                     } catch (Exception ex) {
                     }
 
+                    // Se consultan todas antes de escribir: tesralu es MyISAM y un error a medias no se revierte.
+                    java.util.Map<Integer, String> formasPago = new java.util.HashMap<>();
+                    for (int r = 0; r < modRecibos.getRowCount(); r++) {
+                        if (Boolean.TRUE.equals(modRecibos.getValueAt(r, 0))) {
+                            formasPago.put(r, formaPagoSat(con, cia, modRecibos.getValueAt(r, 6).toString(),
+                                    modRecibos.getValueAt(r, 7).toString()));
+                        }
+                    }
+
                     con.setAutoCommit(false); // Transacción SQL sobre tesralu
 
                     int foliosUsados = 0;
@@ -673,6 +707,7 @@ public class FEL extends javax.swing.JPanel {
                         }
 
                         String nrec = modRecibos.getValueAt(r, 6).toString();
+                        String trec = modRecibos.getValueAt(r, 7).toString(); // El folio se repite entre RO y RP.
                         String mat = modRecibos.getValueAt(r, 4).toString();
                         String cc = modRecibos.getValueAt(r, 2).toString();
                         String cesc = modRecibos.getValueAt(r, 3).toString();
@@ -766,10 +801,11 @@ public class FEL extends javax.swing.JPanel {
                         String sqlConceptos = "SELECT r.NCPTO, r.DCPTO, r.CUNIMN, r.IMPMN, r.IDSCMN, r.IBECMN, r.IRECMN, r.GRADO, c.CPROD "
                                 + "FROM tesralu r "
                                 + "LEFT JOIN tescpto c ON r.CIA = c.CIA AND r.CC = c.CC AND r.NCPTO = c.NCPTO "
-                                + "WHERE r.CIA = ? AND r.NREC = ?";
+                                + "WHERE r.CIA = ? AND r.NREC = ? AND r.TREC = ?";
                         PreparedStatement psCptos = con.prepareStatement(sqlConceptos);
                         psCptos.setString(1, cia);
                         psCptos.setString(2, nrec);
+                        psCptos.setString(3, trec);
                         ResultSet rsCptos = psCptos.executeQuery();
 
                         java.util.List<Object[]> cptos = new java.util.ArrayList<>();
@@ -801,7 +837,7 @@ public class FEL extends javax.swing.JPanel {
                             bw.newLine();
 
                             // LÍNEA 2: FACTURA (fa) - SE CAMBIÓ 'nrec' POR 'folio' (NFAC)
-                            bw.write("fa;PAG;MXN;1;" + metodoPagoPram + ";03;;" + cpEmisor + ";" + crutaEmisor + ";" + folio + ";" + regFisEmisor + ";");
+                            bw.write("fa;PAG;MXN;1;" + metodoPagoPram + ";" + formasPago.get(r) + ";;" + cpEmisor + ";" + crutaEmisor + ";" + folio + ";" + regFisEmisor + ";");
                             bw.newLine();
 
                             // LÍNEAS 3 y 4: CONCEPTOS (cto) + COMPLEMENTO IEDU (ctoiedu)
@@ -840,12 +876,13 @@ public class FEL extends javax.swing.JPanel {
                         }
 
                         // Actualización de estado en tesralu
-                        PreparedStatement psUpdRec = con.prepareStatement("UPDATE tesralu SET FFAC = ?, NFAC = ?, TFAC = ? WHERE CIA = ? AND NREC = ?");
+                        PreparedStatement psUpdRec = con.prepareStatement("UPDATE tesralu SET FFAC = ?, NFAC = ?, TFAC = ? WHERE CIA = ? AND NREC = ? AND TREC = ?");
                         psUpdRec.setString(1, fecFactura);
                         psUpdRec.setInt(2, folio);
                         psUpdRec.setString(3, serie);
                         psUpdRec.setString(4, cia);
                         psUpdRec.setString(5, nrec);
+                        psUpdRec.setString(6, trec);
                         psUpdRec.executeUpdate();
                         psUpdRec.close();
 

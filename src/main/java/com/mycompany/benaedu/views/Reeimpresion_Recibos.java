@@ -10,7 +10,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -246,10 +245,7 @@ private void construirInterfazReimpresion() {
 
                     List<ReciboData> listaRecibos = new ArrayList<>(mapRecibos.values());
 
-                    PrinterJob job = PrinterJob.getPrinterJob();
-                    job.setJobName("Reimpresión de Recibos");
-
-                    job.setPrintable((g, pf, pageIndex) -> {
+                    java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                         if (pageIndex >= listaRecibos.size()) return Printable.NO_SUCH_PAGE;
 
                         Graphics2D g2d = (Graphics2D) g;
@@ -289,12 +285,16 @@ private void construirInterfazReimpresion() {
                         g2d.drawString("TOTAL PAGADO: $" + df.format(rec.getTotal()), 280, y);
 
                         return Printable.PAGE_EXISTS;
-                    });
+                    };
 
-                    if (job.printDialog()) {
-                        job.print();
-                        JOptionPane.showMessageDialog(this, "Se reimprimieron " + listaRecibos.size() + " recibos correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
+                    javax.swing.table.DefaultTableModel datos = new javax.swing.table.DefaultTableModel(
+                            new String[]{"Recibo", "Fecha", "Forma Pago", "Matrícula", "Alumno", "Concepto", "Importe"}, 0);
+                    for (ReciboData rec : listaRecibos) {
+                        for (ConceptoItem c : rec.conceptos) {
+                            datos.addRow(new Object[]{rec.numRecibo, rec.fecha, rec.formaPago, rec.matricula, rec.alumno, c.descripcion, c.importe});
+                        }
                     }
+                    VentanaImpresion.mostrar(this, "Reimpresión de Recibos", documento, datos);
                 }
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al procesar la reimpresión: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

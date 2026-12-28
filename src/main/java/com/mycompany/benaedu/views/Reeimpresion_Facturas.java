@@ -11,7 +11,6 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.print.PageFormat;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -293,12 +292,9 @@ private void construirInterfazReeimpresion() {
                 return;
             }
 
-            PrinterJob job = PrinterJob.getPrinterJob();
-            job.setJobName("Reimpresión de Facturas (" + desdeStr + " - " + hastaStr + ")");
-
             final boolean esDetallada = chkDetallada.isSelected();
 
-            job.setPrintable((g, pf, pageIndex) -> {
+            java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                 if (pageIndex >= listaFacturas.size()) return Printable.NO_SUCH_PAGE;
 
                 Graphics2D g2d = (Graphics2D) g;
@@ -360,12 +356,12 @@ private void construirInterfazReeimpresion() {
                 g2d.drawString("TOTAL: $" + df.format(mimp), 350, y);
 
                 return Printable.PAGE_EXISTS;
-            });
+            };
 
-            if (job.printDialog()) {
-                job.print();
-                JOptionPane.showMessageDialog(this, "Se reimprimieron " + listaFacturas.size() + " facturas correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            }
+            javax.swing.table.DefaultTableModel datos = new javax.swing.table.DefaultTableModel(
+                    listaFacturas.toArray(Object[][]::new),
+                    new String[]{"Clave", "Factura", "Fecha", "Cliente / Matrícula", "Concepto", "Total", "IVA", "Folio Fiscal"});
+            VentanaImpresion.mostrar(this, "Reimpresión de Facturas (" + desdeStr + " - " + hastaStr + ")", documento, datos);
 
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Error durante la reimpresión: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

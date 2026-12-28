@@ -463,16 +463,13 @@ btnImprimir.addActionListener(e -> {
         }
 
         try {
-            java.awt.print.PrinterJob job = java.awt.print.PrinterJob.getPrinterJob();
-            job.setJobName("Reporte de Alumnos No Inscritos");
-
             String tituloReporte = rbResumen.isSelected() ? "RESUMEN DE ALUMNOS NO INSCRITOS" : "DETALLE DE ALUMNOS NO INSCRITOS";
             String ciaSel = cmbCia.getSelectedItem() != null ? cmbCia.getSelectedItem().toString() : "";
             String ccSel = cmbCC.getSelectedItem() != null ? cmbCC.getSelectedItem().toString() : "";
             String cicloSel = txtCiclo.getText().trim();
             String totalTexto = txtTotal.getText();
 
-            job.setPrintable((g, pf, pageIndex) -> {
+            java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                 // Configurar límite de filas por página
                 int filasPorPagina = 30;
                 int totalPaginas = (int) Math.ceil((double) modResumen.getRowCount() / filasPorPagina);
@@ -544,12 +541,9 @@ btnImprimir.addActionListener(e -> {
                 g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
 
                 return java.awt.print.Printable.PAGE_EXISTS;
-            });
+            };
 
-            if (job.printDialog()) {
-                job.print();
-                JOptionPane.showMessageDialog(dialogo, "Reporte impreso correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-            }
+            VentanaImpresion.mostrar(dialogo, "Reporte de Alumnos No Inscritos", documento, modResumen);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(dialogo, "Error al enviar a la impresora: " + ex.getMessage(), "Error de Impresión", JOptionPane.ERROR_MESSAGE);
         }

@@ -7,7 +7,6 @@ import com.mycompany.benaedu.db.ConDB;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -417,10 +416,7 @@ private void construirInterfazResumenConceptos() {
             }
 
             try {
-                PrinterJob job = PrinterJob.getPrinterJob();
-                job.setJobName("Resumen de Conceptos Pagados");
-
-                job.setPrintable((g, pf, pageIndex) -> {
+                java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                     int filasPorPagina = 28;
                     int totalPaginas = (int) Math.ceil((double) modResumen.getRowCount() / filasPorPagina);
                     if (totalPaginas == 0) totalPaginas = 1;
@@ -477,12 +473,9 @@ private void construirInterfazResumenConceptos() {
 
                     g2d.drawString("Página " + (pageIndex + 1) + " de " + totalPaginas, 450, 750);
                     return Printable.PAGE_EXISTS;
-                });
+                };
 
-                if (job.printDialog()) {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Resumen enviado a la impresora correctamente.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                }
+                VentanaImpresion.mostrar(this, "Resumen de Conceptos Pagados", documento, modResumen);
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al imprimir: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }

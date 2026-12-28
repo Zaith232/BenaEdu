@@ -1,5 +1,5 @@
 param(
-    [string]$Version = '1.0.13',
+    [string]$Version = '1.0.14',
     [string]$DumpFile = 'C:\Users\b17za\Downloads\benaedu (2).sql',
     [string]$MariaDbZip = 'target\installer-tools\mariadb-10.11.16-winx64.zip',
     [string]$InnoCompiler = 'target\installer-tools\InnoSetup\ISCC.exe'
@@ -10,7 +10,7 @@ Set-StrictMode -Version Latest
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $root
 
-if ($Version -ne '1.0.13') { throw 'Actualiza también el número de versión en BenaEduPruebas.iss antes de cambiar -Version.' }
+if ($Version -ne '1.0.14') { throw 'Actualiza también el número de versión en BenaEduPruebas.iss antes de cambiar -Version.' }
 foreach ($path in @($DumpFile, $MariaDbZip, $InnoCompiler)) {
     if (!(Test-Path -LiteralPath $path)) { throw "Falta el archivo requerido: $path" }
 }

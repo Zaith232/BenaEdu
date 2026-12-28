@@ -1,0 +1,1037 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Program%20Files/NetBeans-25/netbeans/java/maven/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Program%20Files/NetBeans-25/netbeans/java/maven/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.mycompany:BenaEdu >------------------------
+[INFO] Building BenaEdu 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ BenaEdu ---
+[INFO] Copying 79 resources from src\main\resources to target\pruebas-build\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ BenaEdu ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 95 source files with javac [debug release 25] to target\pruebas-build\classes
+[INFO] /C:/Users/b17za/OneDrive/Documentos/NetBeansProjects/BenaEdu/src/main/java/com/mycompany/benaedu/Dashboard.java: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\src\main\java\com\mycompany\benaedu\Dashboard.java uses or overrides a deprecated API.
+[INFO] /C:/Users/b17za/OneDrive/Documentos/NetBeansProjects/BenaEdu/src/main/java/com/mycompany/benaedu/Dashboard.java: Recompile with -Xlint:deprecation for details.
+[INFO] /C:/Users/b17za/OneDrive/Documentos/NetBeansProjects/BenaEdu/src/main/java/com/mycompany/benaedu/views/Resultado_Grupo.java: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\src\main\java\com\mycompany\benaedu\views\Resultado_Grupo.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/b17za/OneDrive/Documentos/NetBeansProjects/BenaEdu/src/main/java/com/mycompany/benaedu/views/Resultado_Grupo.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ BenaEdu ---
+[INFO] Copying 1 resource from src\test\resources to target\pruebas-build\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ BenaEdu ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug release 25] to target\pruebas-build\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ BenaEdu ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit.JUnit3Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.mycompany.benaedu.db.ConfiguracionPruebasTest
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.mycompany.benaedu.db.ConfiguracionPruebasTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ BenaEdu ---
+[INFO] Building jar: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\target\pruebas-build\BenaEdu-Pruebas.jar
+[INFO] 
+[INFO] --- dependency:3.7.0:copy-dependencies (default-cli) @ BenaEdu ---
+[INFO] com.formdev:flatlaf:jar:3.7.1 already exists in destination.
+[INFO] com.formdev:flatlaf-intellij-themes:jar:3.7.1 already exists in destination.
+[INFO] org.netbeans.external:AbsoluteLayout:jar:RELEASE280 already exists in destination.
+[INFO] org.swinglabs.swingx:swingx-all:jar:1.6.5-1 already exists in destination.
+[INFO] com.mysql:mysql-connector-j:jar:9.2.0 already exists in destination.
+[INFO] com.google.protobuf:protobuf-java:jar:4.29.0 already exists in destination.
+[INFO] org.mindrot:jbcrypt:jar:0.4 already exists in destination.
+[INFO] com.sun.mail:javax.mail:jar:1.6.2 already exists in destination.
+[INFO] javax.activation:activation:jar:1.1 already exists in destination.
+[INFO] com.toedter:jcalendar:jar:1.4 already exists in destination.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.335 s
+[INFO] Finished at: 2026-12-21T21:51:06-06:00
+[INFO] ------------------------------------------------------------------------
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.3
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\target\installer-tools\InnoSetup\ISPPBuiltins.iss
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+   Reading file: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\target\installer-tools\InnoSetup\Default.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Reading file: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\target\installer-tools\InnoSetup\Default.isl
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 37
+Parsing [Tasks] section, line 38
+Parsing [Dirs] section, line 23
+Parsing [Icons] section, line 33
+Parsing [Icons] section, line 34
+Parsing [Run] section, line 41
+Parsing [UninstallRun] section, line 44
+Parsing [Files] section, line 26
+Parsing [Files] section, line 27
+Parsing [Files] section, line 28
+Parsing [Files] section, line 29
+Parsing [Files] section, line 30
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\BenaEduPruebas.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\.jpackage.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\AbsoluteLayout-RELEASE280.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\activation-1.1.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\BenaEdu-Pruebas.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\BenaEduPruebas.cfg
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\flatlaf-3.7.1.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\flatlaf-intellij-themes-3.7.1.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\javax.mail-1.6.2.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\jbcrypt-0.4.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\jcalendar-1.4.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\mysql-connector-j-9.2.0.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\protobuf-java-4.29.0.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\app\swingx-all-1.6.5-1.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\release
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-console-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-console-l1-2-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-datetime-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-debug-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-errorhandling-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-fibers-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-fibers-l1-1-1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-file-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-file-l1-2-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-file-l2-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-handle-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-heap-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-interlocked-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-kernel32-legacy-l1-1-1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-libraryloader-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-localization-l1-2-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-memory-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-namedpipe-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-processenvironment-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-processthreads-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-processthreads-l1-1-1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-profile-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-rtlsupport-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-string-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-synch-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-synch-l1-2-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-sysinfo-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-sysinfo-l1-2-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-timezone-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-core-util-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-conio-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-convert-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-environment-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-filesystem-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-heap-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-locale-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-math-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-multibyte-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-private-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-process-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-runtime-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-stdio-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-string-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-time-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\api-ms-win-crt-utility-l1-1-0.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\attach.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\awt.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\dt_shmem.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\dt_socket.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\extnet.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\fontmanager.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\freetype.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\instrument.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\j2gss.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\j2pcsc.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jaas.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\java.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\javaaccessbridge.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\javajpeg.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jawt.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jdwp.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jimage.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jli.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jsound.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\jsvml.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\lcms.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\management.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\management_agent.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\management_ext.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\mlib_image.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\msvcp140.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\net.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\nio.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\prefs.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\rmi.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\splashscreen.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\sspi_bridge.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\syslookup.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\ucrtbase.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\vcruntime140.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\vcruntime140_1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\verify.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\w2k_lsa_auth.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\windowsaccessbridge-64.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\zip.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\bin\server\jvm.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\jaxp-strict.properties.template
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\jaxp.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\logging.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\net.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\sound.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\management\jmxremote.access
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\management\jmxremote.password.template
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\management\management.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\java.security
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\README.txt
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\limited\default_local.policy
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\limited\default_US_export.policy
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\limited\exempt_local.policy
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\unlimited\default_local.policy
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\conf\security\policy\unlimited\default_US_export.policy
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\aes.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\c-libutl.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\cldr.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\icu.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\public_suffix.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\siphash.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\unicode.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\wepoll.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.base\zlib.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.compiler\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.compiler\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.datatransfer\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.datatransfer\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\colorimaging.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\freetype.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\giflib.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\harfbuzz.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\jpeg.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\lcms.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\libpng.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.desktop\mesa3d.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.instrument\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.instrument\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.logging\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.logging\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.management\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.management\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.management.rmi\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.management.rmi\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.naming\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.naming\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.net.http\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.net.http\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.prefs\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.prefs\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.rmi\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.rmi\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.scripting\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.scripting\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.security.jgss\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.security.jgss\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.security.sasl\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.security.sasl\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.smartcardio\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.smartcardio\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.sql\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.sql\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.sql.rowset\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.sql.rowset\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.transaction.xa\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.transaction.xa\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\bcel.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\dom.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\jcup.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\schema10part1.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\schema10part2.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xalan.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xerces.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xhtml10.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xhtml10schema.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xhtml11.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xhtml11schema.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xmlspec.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml\xmlxsd.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml.crypto\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml.crypto\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\java.xml.crypto\santuario.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.accessibility\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.accessibility\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.attach\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.attach\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.compiler\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.compiler\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.dynalink\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.dynalink\dynalink.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.dynalink\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.httpserver\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.httpserver\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.incubator.vector\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.incubator.vector\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.ed\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.ed\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.jvmstat\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.jvmstat\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.le\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.le\jline.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.le\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.md\commonmark.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.md\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.md\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.opt\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.opt\jopt-simple.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.internal.opt\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jartool\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jartool\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\dejavufonts.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\highlightjs.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\jquery.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\jqueryUI.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.javadoc\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jconsole\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jconsole\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jdi\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jdi\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jdwp.agent\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jdwp.agent\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jfr\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jfr\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jshell\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jshell\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jsobject\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.jsobject\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management.agent\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management.agent\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management.jfr\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.management.jfr\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.net\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.net\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.nio.mapmode\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.nio.mapmode\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.sctp\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.sctp\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.security.auth\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.security.auth\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.security.jgss\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.security.jgss\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.unsupported\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.unsupported\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.unsupported.desktop\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.unsupported.desktop\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.xml.dom\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.xml.dom\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.zipfs\COPYRIGHT
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\legal\jdk.zipfs\LICENSE
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\classlist
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\ct.sym
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\fontconfig.bfc
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\fontconfig.properties.src
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jawt.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jrt-fs.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jvm.cfg
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jvm.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\modules
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\psfont.properties.ja
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\psfontj2d.properties
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\tzdb.dat
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\tzmappings
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jfr\default.jfc
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\jfr\profile.jfc
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\security\blocked.certs
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\security\cacerts
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\app\runtime\lib\security\public_suffix_list.dat
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\COPYING
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\CREDITS
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\README.md
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\THIRDPARTY
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\aria_chk.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\aria_dump_log.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\aria_ftdump.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\aria_pack.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\aria_read_log.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\concrt140.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\innochecksum.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariabackup.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-admin.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-backup.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-binlog.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-check.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-conv.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-dump.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-import.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-install-db.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-ldb.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-plugin.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-show.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-slap.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-tzinfo-to-sql.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-upgrade-service.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-upgrade-wizard.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb-upgrade.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadb.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadbd.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mariadbd.pdb
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mbstream.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\msvcp140.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\msvcp140_1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\msvcp140_2.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\msvcp140_atomic_wait.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\msvcp140_codecvt_ids.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\myisamchk.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\myisamlog.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\myisampack.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\myisam_ftdump.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\myrocks_hotbackup
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqladmin.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlbinlog.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlcheck.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqld.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqldump.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqldumpslow.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqld_multi.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlhotcopy.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlimport.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlshow.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysqlslap.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_config.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_convert_table_format.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_install_db.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_ldb.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_plugin.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_tzinfo_to_sql.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_upgrade.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_upgrade_service.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\mysql_upgrade_wizard.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\my_print_defaults.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\perror.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\print_ddl_recovery_log.pl
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\replace.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\server.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\server.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\server.pdb
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\sst_dump.exe
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\vcruntime140.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\bin\vcruntime140_1.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\docs\hashicorp_key_management.txt
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\errmsg.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_com.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_ctype.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_dyncol.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_rpl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_stmt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb_version.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\ma_list.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\ma_pvio.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\ma_tls.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysql.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysqld_error.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysql_com.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysql_version.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\my_alloca.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\my_config.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\my_global.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\my_sys.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mariadb\ma_io.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysql\client_plugin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\mysql\plugin_auth.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\big_endian.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\byte_order_generic.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\byte_order_generic_x86.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\byte_order_generic_x86_64.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\decimal.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\errmsg.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\handler_ername.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\handler_state.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\json_lib.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\keycache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\little_endian.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mariadb_capi_rename.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\ma_dyncol.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysqld_ername.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysqld_error.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql_com.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql_com_server.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql_embed.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql_time.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql_version.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_alloc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_alloca.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_attribute.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_byteorder.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_cmp.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_compiler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_config.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_dbug.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_decimal_limits.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_dir.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_getopt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_global.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_list.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_net.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_pthread.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_sys.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_valgrind.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\my_xml.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\m_ctype.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\m_string.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\pack.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\sql_common.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\sql_state.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\sslopt-case.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\sslopt-longopts.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\sslopt-vars.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\typelib.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\auth_dialog_client.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\client_plugin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_audit.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_auth.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_auth_common.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_data_type.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_encryption.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_ftparser.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_function.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\plugin_password_validation.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\services.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_base64.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_debug_sync.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_encryption.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_encryption_scheme.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_json.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_kill_statement.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_logger.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_log_warnings.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_md5.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_my_crypt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_my_print_error.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_my_snprintf.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_print_check_msg.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_progress_report.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_sha1.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_sha2.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_sql.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_alloc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_autoinc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_error_context.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_mdl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_rnd.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_specifics.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_timezone.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\service_thd_wait.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_file.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_idle.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_mdl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_memory.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_ps.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_socket.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_sp.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_stage.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_statement.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_table.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_thread.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\mysql_transaction.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi_abi_v0.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi_abi_v1.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi_abi_v2.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi_base.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\mysql\psi\psi_memory.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\aligned.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\aria_backup.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\assume_aligned.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\authors.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\backup.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\bounded_queue.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\client_settings.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\compat56.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\config.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\contributors.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\create_options.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\create_tmp_table.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\cset_narrowing.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\custom_conf.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\datadict.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ddl_log.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\debug.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\debug_sync.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\derived_handler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\derror.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\des_key_file.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\discover.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\dur_prop.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\events.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\event_data_objects.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\event_db_repository.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\event_parse_data.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\event_queue.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\event_scheduler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\field.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\field_comp.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\filesort.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\filesort_utils.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ft_global.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\gcalc_slicescan.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\gcalc_tools.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\grant.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\group_by_handler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\gstream.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\handler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\handle_connections_win.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\hash.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\hash_filo.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ha_handler_stats.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ha_partition.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ha_sequence.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\heap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\hostname.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ilist.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\init.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\innodb_priv.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_cmpfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_create.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_func.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_geofunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_jsonfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_row.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_strfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_subselect.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_sum.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_timefunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_vers.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_windowfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\item_xmlfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\json_table.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\key.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\keycaches.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_charset.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_hash.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_ident.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_string.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_symbol.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lex_token.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lf.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\lock.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\log.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\log_event.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\log_event_data_type.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\log_event_old.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\log_slow.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\maria.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mariadb.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mdl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mem_root_array.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\message.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\multi_range_read.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\myisam.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\myisamchk.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\myisammrg.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\myisampack.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mysqld.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mysqld_default_groups.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mysqld_suffix.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\mysys_err.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_alarm.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_apc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_atomic.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_atomic_wrapper.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_base.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_bit.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_bitmap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_check_opt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_compare.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_counter.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_cpu.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_crypt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_decimal.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_default.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_handler_errors.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_json_writer.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_libwrap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_md5.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_minidump.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_nosys.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_rdtsc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_rnd.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_service_manager.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_stacktrace.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_stack_alloc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_time.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_tree.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_uctype.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_user.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\my_virtual_mem.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\opt_histogram_json.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\opt_range.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\opt_subselect.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\opt_trace.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\opt_trace_context.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\parse_file.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\partition_element.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\partition_info.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\password.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_file_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_idle_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_memory_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_metadata_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_socket_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_stage_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_statement_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_table_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_thread_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\pfs_transaction_provider.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\privilege.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\probes_mysql.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\probes_mysql_nodtrace.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\procedure.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\protocol.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\proxy_protocol.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\queues.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\records.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\replication.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\repl_failsafe.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rijndael.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rowid_filter.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_constants.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_filter.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_gtid.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_injector.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_mi.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_parallel.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_record.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_record_old.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_reporting.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_rli.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_tblmap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\rpl_utility.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\scheduler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\scope.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\select_handler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\semisync.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\semisync_master.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\semisync_master_ack_receiver.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\semisync_slave.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\service_versions.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\session_tracker.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\set_var.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\slave.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\socketpair.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\source_revision.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sp.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\span.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\spatial.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sp_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sp_head.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sp_pcontext.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sp_rcontext.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_acl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_admin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_alloc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_alter.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_analyse.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_analyze_stmt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_array.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_audit.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_base.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_basic_types.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_binlog.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_bitmap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_bootstrap.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_callback.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_class.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_cmd.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_command.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_connect.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_const.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_crypt.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_cte.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_cursor.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_db.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_debug.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_delete.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_derived.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_digest.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_digest_stream.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_do.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_error.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_explain.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_expression_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_get_diagnostics.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_handler.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_help.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_hset.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_insert.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_i_s.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_join_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_lex.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_lifo_buffer.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_limit.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_list.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_load.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_locale.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_manager.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_mode.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_parse.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_partition.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_partition_admin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_plist.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_plugin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_plugin_compat.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_prepare.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_priv.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_profile.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_reload.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_rename.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_repl.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_schema.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_select.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_sequence.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_servers.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_show.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_signal.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_sort.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_statistics.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_string.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_table.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_test.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_time.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_trigger.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_truncate.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_tvc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_fixedbin.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_fixedbin_storage.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_geom.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_int.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_json.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_real.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_type_string.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_udf.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_union.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_update.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_view.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sql_window.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\ssl_compat.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\strfunc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\structs.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\sys_vars_shared.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\table.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\table_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\threadpool.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\threadpool_generic.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\threadpool_winsockets.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\thread_cache.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\thr_alarm.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\thr_lock.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\thr_malloc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\thr_timer.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\transaction.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\tzfile.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\tztime.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\t_ctype.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\uniques.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\unireg.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\vers_string.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\violite.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\waiting_threads.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\welcome_copyright_notice.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\winservice.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\win_tzname_data.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\wqueue.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\wsrep.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\wsrep_on.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\xa.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\atomic\gcc_builtins.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\atomic\generic-msvc.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\atomic\solaris.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\providers\bzlib.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\providers\lz4.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\providers\lzma.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\providers\snappy-c.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\include\mysql\server\private\providers\lzo\lzo1x.h
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\libmariadb.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\libmariadb.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\libmariadb.pdb
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\mariadbclient.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\mysqlservices.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\authentication_windows_client.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\auth_ed25519.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\auth_gssapi_client.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\auth_named_pipe.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\caching_sha2_password.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\client_ed25519.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\dialog.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\file_key_management.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\hashicorp_key_management.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_archive.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_blackhole.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_connect.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_connect.lib
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_federated.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_federatedx.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_rocksdb.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_sphinx.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\ha_spider.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\locales.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\metadata_lock_info.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\mysql_clear_password.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\password_reuse_check.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\query_cache_info.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\query_response_time.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\server_audit.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\sha256_password.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\simple_password_check.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\sql_errlog.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\lib\plugin\type_mysql_json.dll
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\errmsg-utf8.txt
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\fill_help_tables.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\JavaWrappers.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\JdbcInterface.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\maria_add_gis_sp.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\maria_add_gis_sp_bootstrap.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\Mongo2.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\Mongo3.jar
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_performance_tables.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_system_tables.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_system_tables_data.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_sys_schema.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_test_data_timezone.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\mysql_test_db.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\bulgarian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\armscii8.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\ascii.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp1250.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp1251.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp1256.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp1257.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp850.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp852.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\cp866.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\dec8.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\geostd8.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\greek.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\hebrew.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\hp8.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\Index.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\keybcs2.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\koi8r.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\koi8u.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\latin1.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\latin2.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\latin5.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\latin7.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\macce.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\macroman.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\README
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\charsets\swe7.xml
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\chinese\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\czech\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\danish\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\dutch\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\english\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\estonian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\french\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\georgian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\german\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\greek\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\hindi\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\hungarian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\italian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\japanese\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\korean\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\norwegian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\norwegian-ny\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\polish\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\portuguese\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\romanian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\russian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\serbian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\slovak\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\spanish\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\swedish\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\mariadb\share\ukrainian\errmsg.sys
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\seed.sql
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\Configurar-Base.ps1
+   Compressing: C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\packaging\pruebas\..\..\target\paquete-pruebas-1.0.14\Quitar-Servicio.ps1
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+Warning: Architecture identifier "x64" is deprecated. Substituting "x64os", but note that "x64compatible" is preferred in most cases. See the "Architecture Identifiers" topic in help file for more information.
+
+Successful compile (83.156 sec). Resulting Setup program filename is:
+C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\instaladores-pruebas\BenaEdu-Pruebas-1.0.14-con-base.exe
+
+Algorithm       Hash                                                                   Path                            
+---------       ----                                                                   ----                            
+SHA256          2E84C53FFA2A9A923F2B57AC0E5849414DD899966F789CA30D0B937F757202F9       C:\Users\b17za\OneDrive\Docum...
+
+FullName      : C:\Users\b17za\OneDrive\Documentos\NetBeansProjects\BenaEdu\instaladores-pruebas\BenaEdu-Pruebas-1.0.14
+                -con-base.exe
+Length        : 131816436
+LastWriteTime : 21/12/2026 09:52:49 p. m.
+
+
+

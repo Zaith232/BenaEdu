@@ -4,13 +4,14 @@
  */
 package com.mycompany.benaedu.views;
 
+import java.math.RoundingMode;
+import java.math.BigDecimal;
 import com.mycompany.benaedu.Dashboard;
 import com.mycompany.benaedu.db.ConDB;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.print.Printable;
-import java.awt.print.PrinterJob;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -83,6 +84,28 @@ private String usuarioLogueado = "Admin";
 
     private final List<ConceptoImpresion> listaConceptosCobrados = new ArrayList<>();
     private final List<PagoImpresion> listaPagosCobrados = new ArrayList<>();
+    /** Marca, en la columna ID, un concepto capturado que aún no existe en tescalu. */
+    static final String NUEVO = "NUEVO";
+    /** Marca, en la columna ID, un concepto del plan de inscripción que aún no existe en tescalu. */
+    static final String PLAN = "PLAN";
+    /** Las primeras nueve columnas son las visibles en Adeudos; el resto detalla el cargo. */
+    private static final String[] COLUMNAS_CONCEPTO = {"Concepto", "Descripción", "Importe", "Pagado", "Saldo", "ID",
+        "F Venc", "Ciclo", "Tpo Cont", "C. Uni", "Cant", "% Beca", "Beca", "% Desc", "Desc", "% Rec", "Rec", "Tipo", "F Inicio", "Anualidad"};
+    private String becaAlumno = "";
+    private String tipoBecaAlumno = "";
+    /** Alumno, compañía, centro y ciclo de los adeudos en pantalla; null si no hay ninguno cargado. */
+    private String contextoCargado;
+
+    /** Concepto del catálogo que puede capturarse en el cobro. */
+    private record ConceptoCatalogo(String clave, String descripcion, String tipo, String tcont, double costo,
+            boolean aplicaDescuento, boolean aplicaBeca, boolean aplicaRecargo) {
+        @Override public String toString() { return clave + " - " + descripcion; }
+    }
+
+    /** Plan de inscripción disponible para el centro y ciclo del alumno. */
+    private record PlanInscripcion(String clave, String descripcion) {
+        @Override public String toString() { return clave + " - " + descripcion; }
+    }
     public Cobranza_Escolar(String usuarioLogueado) {
         this(usuarioLogueado, true);
     }
@@ -123,11 +146,230 @@ private String usuarioLogueado = "Admin";
         double total = 0.0;
         for (int fila = 0; fila < modelo.getRowCount(); fila++) {
             Object valor = modelo.getValueAt(fila, columna);
+            if (valor == null) continue;
             total += valor instanceof Number numero
                     ? numero.doubleValue()
                     : Double.parseDouble(valor.toString().replace(",", ""));
         }
         return total;
+    }
+
+    /**
+     * Busca la colegiatura más antigua sin seleccionar que vence antes que el concepto indicado.
+     *
+     * @return su descripción y vencimiento, o null si el concepto puede cobrarse
+     */
+    static String colegiaturaAnteriorPendiente(DefaultTableModel pendientes, Object tipo, Object vencimiento) {
+        if (vencimiento == null || !esColegiatura(tipo)) return null;
+        String limite = vencimiento.toString();
+        String anterior = null;
+        for (int i = 0; i < pendientes.getRowCount(); i++) {
+            Object vence = pendientes.getValueAt(i, 6);
+            // FVEN llega como yyyy-MM-dd: el orden alfabético es el cronológico.
+            if (vence != null && esColegiatura(pendientes.getValueAt(i, 17)) && importe(pendientes.getValueAt(i, 4)) > 0
+                    && vence.toString().compareTo(limite) < 0) {
+                limite = vence.toString();
+                anterior = pendientes.getValueAt(i, 1) + " (vence " + limite + ")";
+            }
+        }
+        return anterior;
+    }
+
+    private static boolean esColegiatura(Object tipo) {
+        return tipo != null && "C".equalsIgnoreCase(tipo.toString().trim());
+    }
+
+    /** Avisa y devuelve true si falta pagar una colegiatura anterior al concepto de la fila. */
+    private boolean faltaColegiaturaAnterior(DefaultTableModel pendientes, Object[] fila) {
+        String anterior = colegiaturaAnteriorPendiente(pendientes, fila[17], fila[6]);
+        if (anterior == null) return false;
+        avisar("No se puede cobrar " + fila[1] + ".\nPrimero debe pagarse: " + anterior + ".");
+        return true;
+    }
+
+    private void avisar(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Atención", JOptionPane.WARNING_MESSAGE);
+    }
+
+    private static Object[] fila(DefaultTableModel modelo, int indice) {
+        Object[] fila = new Object[modelo.getColumnCount()];
+        for (int i = 0; i < fila.length; i++) fila[i] = modelo.getValueAt(indice, i);
+        return fila;
+    }
+
+    /** Importe de una celda o campo; vacío equivale a cero. */
+    static double importe(Object valor) {
+        String texto = valor == null ? "" : valor.toString().trim().replace(",", "");
+        return texto.isEmpty() ? 0.0 : Double.parseDouble(texto);
+    }
+
+    private static boolean esCargoNuevo(Object id) {
+        return NUEVO.equals(id) || PLAN.equals(id);
+    }
+
+    /**
+     * Calcula un cargo que todavía no está guardado. El recargo se aplica sobre el importe ya
+     * descontado y se redondea a pesos, igual que en los cargos existentes.
+     */
+    static Object[] filaNueva(String marca, String clave, String descripcion, String tipo, String tcont,
+            double costo, double cantidad, double beca, double descuento, double recargo,
+            String inicio, String vence, String ciclo) {
+        if (cantidad <= 0) throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+        if (recargo < 0 || recargo > 100) throw new IllegalArgumentException("El recargo debe estar entre 0 y 100%.");
+        BigDecimal base = BigDecimal.valueOf(costo).multiply(BigDecimal.valueOf(cantidad)).setScale(2, RoundingMode.HALF_UP);
+        var importes = com.mycompany.benaedu.services.ImportesCargoEscolar.calcular(base,
+                BigDecimal.valueOf(descuento), BigDecimal.valueOf(beca));
+        BigDecimal importeRecargo = importes.total().multiply(BigDecimal.valueOf(recargo))
+                .movePointLeft(2).setScale(0, RoundingMode.HALF_UP);
+        DecimalFormat df = new DecimalFormat("#,##0.00");
+        String total = df.format(importes.total().add(importeRecargo));
+        return new Object[]{clave, descripcion, total, "0.00", total, marca, vence, ciclo, tcont,
+            df.format(costo), df.format(cantidad), df.format(beca), df.format(importes.descuentoBeca()),
+            df.format(descuento), df.format(importes.descuentoPlan()), df.format(recargo),
+            df.format(importeRecargo), tipo, inicio};
+    }
+
+    /** Indica si el alumno ya tiene inscripción o colegiaturas vigentes; clave vacía revisa cualquiera. */
+    static boolean tieneCargoEscolar(Connection con, String cia, String ciclo, String matricula, String clave)
+            throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("SELECT 1 FROM tescalu WHERE CIA=? AND CESC=? AND MAT=? "
+                + "AND TCPTO IN ('C','I') AND COALESCE(MCAN,'')='' AND (?='' OR NCPTO=?) LIMIT 1")) {
+            ps.setString(1, cia);
+            ps.setString(2, ciclo);
+            ps.setString(3, matricula);
+            ps.setString(4, clave);
+            ps.setString(5, clave);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
+    /** Guarda como adeudo un concepto nuevo y devuelve su IDCPT. Requiere el bloqueo de folio. */
+    static int insertarCargo(Connection con, Object[] fila, String cia, String cc, String secc, String matricula,
+            String grado, String grupo, String cBeca, String tBeca, int cajero, String usuario) throws SQLException {
+        int id;
+        try (PreparedStatement ps = con.prepareStatement("SELECT COALESCE(MAX(IDCPT),0)+1 FROM tescalu");
+                ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            id = rs.getInt(1);
+        }
+        boolean conBeca = importe(fila[11]) > 0;
+        Object[] valores = {cia, cc, secc, fila[7], "12400".equals(cc) ? "S" : "A", matricula, secc, grado, grupo, id,
+            fila[0], fila[17], fila[1], fila[8], importe(fila[9]), importe(fila[10]),
+            importe(fila[9]) * importe(fila[10]), importe(fila[13]), importe(fila[14]), importe(fila[15]),
+            importe(fila[16]), conBeca ? cBeca : "", conBeca ? tBeca : "", importe(fila[11]), importe(fila[12]),
+            importe(fila[2]), fila[18], fila[6], importe(fila[2]), cajero, usuario};
+        try (PreparedStatement ps = con.prepareStatement(
+                "INSERT INTO tescalu (CIA,CC,SECC,CESC,PESC,MAT,TALU,GRADO,GRUPO,IDCPT,NCPTO,TCPTO,DCPTO,TCONT,"
+                + "CUNIMN,CANT,IMPMN,PDSC,IDSCMN,PREC,IRECMN,CBECA,TBECA,PBEC,IBECMN,IMPTMN,FVINI,FVEN,IPENMN,NCAJ,USER,"
+                + "CMON,TCAMB,TDSC,NADSC,MDSC,NAREC,MREC,NABEC,MBEC,FCON,IPAGMN,CUNIME,IMPME,IDSCME,IRECME,IBECME,"
+                + "IMPTME,IPAGME,IPENME,RELPOL,RELPOC,MCAN,FEAC,HOAC) VALUES (" + "?,".repeat(valores.length)
+                + "'MXP',1,'',0,'',0,'',0,'',NULL,0,0,0,0,0,0,0,0,0,0,0,'',CURDATE(),DATE_FORMAT(NOW(),'%r'))")) {
+            for (int i = 0; i < valores.length; i++) ps.setObject(i + 1, valores[i]);
+            ps.executeUpdate();
+        }
+        return id;
+    }
+
+    /**
+     * Descuenta 10% del saldo ya becado de las colegiaturas indicadas. El descuento se redondea una
+     * sola vez sobre la suma y se reparte, para que el total sea exactamente el 10%.
+     */
+    static void descontarAnualidad(DefaultTableModel modelo) {
+        BigDecimal acumulado = BigDecimal.ZERO;
+        BigDecimal repartido = BigDecimal.ZERO;
+        DecimalFormat df = new DecimalFormat("#,##0.00");
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            if (!esColegiatura(modelo.getValueAt(i, 17))) continue;
+            BigDecimal saldo = BigDecimal.valueOf(importe(modelo.getValueAt(i, 4)));
+            acumulado = acumulado.add(saldo);
+            BigDecimal descuento = acumulado.movePointLeft(1).setScale(0, RoundingMode.HALF_UP).subtract(repartido);
+            repartido = repartido.add(descuento);
+            String neto = df.format(saldo.subtract(descuento));
+            modelo.setValueAt(neto, i, 2);
+            modelo.setValueAt(neto, i, 4);
+            modelo.setValueAt("10.00", i, 13);
+            modelo.setValueAt(df.format(descuento), i, 14);
+            modelo.setValueAt(df.format(descuento), i, 19);
+        }
+    }
+
+    /** Copia de la fila con sus importes anteriores al descuento por anualidad. */
+    static Object[] sinAnualidad(Object[] fila) {
+        Object[] original = fila.clone();
+        if (importe(fila[19]) > 0) {
+            String saldo = new DecimalFormat("#,##0.00").format(importe(fila[4]) + importe(fila[19]));
+            original[2] = saldo;
+            original[4] = saldo;
+            original[13] = "0.00";
+            original[14] = "0.00";
+            original[19] = null;
+        }
+        return original;
+    }
+
+    /** Colegiaturas vigentes por pagar del ciclo, o -1 si alguna ya tiene pagos. */
+    static int colegiaturasSinPagar(Connection con, String cia, String ciclo, String matricula) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("SELECT COALESCE(SUM(IPENMN>0),0),COALESCE(SUM(IPAGMN>0),0) "
+                + "FROM tescalu WHERE CIA=? AND CESC=? AND MAT=? AND TCPTO='C' AND COALESCE(MCAN,'')=''")) {
+            ps.setString(1, cia);
+            ps.setString(2, ciclo);
+            ps.setString(3, matricula);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(2) > 0 ? -1 : rs.getInt(1);
+            }
+        }
+    }
+
+    /** Registra en el cargo el descuento por anualidad (motivo DPA del catálogo). */
+    static void aplicarAnualidad(Connection con, String cia, String cc, String ciclo, String matricula, int id,
+            double descuento, String usuario) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("UPDATE tescalu SET TDSC='M',PDSC=10,IDSCMN=?,NADSC=1,MDSC='DPA',"
+                + "IMPTMN=IMPTMN-?,IPENMN=IPENMN-?,USER=?,FEAC=CURDATE(),HOAC=DATE_FORMAT(NOW(),'%r') "
+                + "WHERE CIA=? AND CC=? AND CESC=? AND MAT=? AND IDCPT=? AND COALESCE(MCAN,'')='' "
+                + "AND COALESCE(IPAGMN,0)=0 AND COALESCE(IDSCMN,0)=0 AND IPENMN=IMPTMN AND IPENMN>?")) {
+            for (int i = 1; i <= 3; i++) ps.setDouble(i, descuento);
+            ps.setString(4, usuario);
+            ps.setString(5, cia);
+            ps.setString(6, cc);
+            ps.setString(7, ciclo);
+            ps.setString(8, matricula);
+            ps.setInt(9, id);
+            ps.setDouble(10, descuento);
+            if (ps.executeUpdate() != 1)
+                throw new SQLException("Una colegiatura cambió y no admite la anualidad. Vuelve a seleccionar al alumno.");
+        }
+    }
+
+    /** Devuelve su importe normal a una colegiatura sin pagos que tenía descuento por anualidad. */
+    static void quitarAnualidad(Connection con, String cia, String cc, String ciclo, String matricula, int id)
+            throws SQLException {
+        // MySQL asigna de izquierda a derecha: IDSCMN se limpia después de usarlo.
+        try (PreparedStatement ps = con.prepareStatement("UPDATE tescalu SET IMPTMN=IMPTMN+IDSCMN,IPENMN=IMPTMN,"
+                + "IDSCMN=0,PDSC=0,TDSC='',NADSC=0,MDSC='' "
+                + "WHERE CIA=? AND CC=? AND CESC=? AND MAT=? AND IDCPT=? AND MDSC='DPA' AND COALESCE(IPAGMN,0)=0")) {
+            ps.setString(1, cia);
+            ps.setString(2, cc);
+            ps.setString(3, ciclo);
+            ps.setString(4, matricula);
+            ps.setInt(5, id);
+            ps.executeUpdate();
+        }
+    }
+
+    /** Retira un cargo recién insertado cuyo cobro falló, salvo que ya figure en un recibo. */
+    static boolean retirarCargo(Connection con, String cia, String matricula, int id) throws SQLException {
+        try (PreparedStatement ps = con.prepareStatement("DELETE FROM tescalu WHERE CIA=? AND MAT=? AND IDCPT=? "
+                + "AND IPAGMN=0 AND NOT EXISTS (SELECT 1 FROM tesralu r WHERE r.CIA=? AND r.MAT=? AND r.IDCPT=?)")) {
+            for (int i = 0; i < 2; i++) {
+                ps.setString(i * 3 + 1, cia);
+                ps.setString(i * 3 + 2, matricula);
+                ps.setInt(i * 3 + 3, id);
+            }
+            return ps.executeUpdate() == 1;
+        }
     }
 
     /** Etiqueta visible de las cuatro secciones escolares admitidas. */
@@ -324,29 +566,32 @@ private String usuarioLogueado = "Admin";
         txtCodBeca.setEditable(false);
 
         // Modelos de Conceptos
-        DefaultTableModel modAdeudos = new DefaultTableModel(
-                new Object[][]{},
-                new String[]{"Concepto", "Descripción", "Importe", "Pagado", "Saldo", "ID", "F Venc", "Ciclo", "Tpo Cont"}
-        ) {
+        DefaultTableModel modAdeudos = new DefaultTableModel(COLUMNAS_CONCEPTO, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable tblAdeudos = new JTable(modAdeudos);
+        for (int i = COLUMNAS_CONCEPTO.length - 1; i >= 9; i--)
+            tblAdeudos.removeColumn(tblAdeudos.getColumnModel().getColumn(i));
 
-        DefaultTableModel modAPagar = new DefaultTableModel(
-                new Object[][]{},
-                new String[]{"Concepto", "Descripción", "Importe", "Pagado", "Saldo", "ID", "F Venc", "Ciclo", "Tpo Cont"}
-        ) {
+        DefaultTableModel modAPagar = new DefaultTableModel(COLUMNAS_CONCEPTO, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable tblAPagar = new JTable(modAPagar);
+        tblAPagar.setName("conceptosAPagar");
+        tblAPagar.removeColumn(tblAPagar.getColumnModel().getColumn(19));
+        // Orden del sistema anterior: el detalle del importe va antes de los totales.
+        for (int i = 9; i <= 16; i++) tblAPagar.moveColumn(i, i - 7);
+        tblAPagar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        for (int i = 0; i < tblAPagar.getColumnCount(); i++)
+            tblAPagar.getColumnModel().getColumn(i).setPreferredWidth(i == 0 ? 85 : i == 1 ? 170 : i < 10 ? 60 : 80);
 
         JTextField txtTotalAdeudo = new JTextField("0.00");
-        txtTotalAdeudo.setBounds(740, 365, 100, 25);
+        txtTotalAdeudo.setBounds(740, 315, 100, 25);
         txtTotalAdeudo.setEditable(false);
         txtTotalAdeudo.setHorizontalAlignment(JTextField.RIGHT);
 
         JTextField txtTotalPagarTab1 = new JTextField("0.00");
-        txtTotalPagarTab1.setBounds(740, 365, 100, 25);
+        txtTotalPagarTab1.setBounds(740, 315, 100, 25);
         txtTotalPagarTab1.setEditable(false);
         txtTotalPagarTab1.setHorizontalAlignment(JTextField.RIGHT);
 
@@ -369,6 +614,50 @@ private String usuarioLogueado = "Admin";
         txtSaldoInstr.setEditable(false);
         txtSaldoInstr.setHorizontalAlignment(JTextField.RIGHT);
 
+        JTextField[] txtSumas = new JTextField[3];
+        for (int i = 0; i < txtSumas.length; i++) {
+            txtSumas[i] = new JTextField("0.00");
+            txtSumas[i].setEditable(false);
+            txtSumas[i].setHorizontalAlignment(JTextField.RIGHT);
+        }
+        Runnable actualizarTotales = () -> {
+            DecimalFormat df = new DecimalFormat("#,##0.00");
+            String total = df.format(sumarImportes(modAPagar, 4));
+            txtTotalPagarTab1.setText(total);
+            txtTotalPagarTab2.setText(total);
+            txtTotalAdeudo.setText(df.format(sumarImportes(modAdeudos, 4) + sumarImportes(modAPagar, 4)));
+            for (int i = 0; i < txtSumas.length; i++) txtSumas[i].setText(df.format(sumarImportes(modAPagar, 12 + 2 * i)));
+        };
+
+        JRadioButton rbOtros = new JRadioButton("Otros", true);
+        JRadioButton rbInscripcion = new JRadioButton("Inscripción");
+        JComboBox<PlanInscripcion> cmbPlan = new JComboBox<>();
+        JComboBox<ConceptoCatalogo> cmbConcepto = new JComboBox<>();
+        JCheckBox chkAnualidad = new JCheckBox("Anualidad -10%");
+        chkAnualidad.setToolTipText("Descuenta 10% al pagar juntas todas las colegiaturas del ciclo, con o sin beca");
+        Runnable desmarcarAnualidad = () -> {
+            chkAnualidad.setSelected(false);
+            for (int i = 0; i < modAPagar.getRowCount(); i++) {
+                Object[] original = sinAnualidad(fila(modAPagar, i));
+                for (int j = 0; j < original.length; j++) modAPagar.setValueAt(original[j], i, j);
+            }
+            actualizarTotales.run();
+        };
+        Runnable limpiarAlumno = () -> {
+            chkAnualidad.setSelected(false);
+            contextoCargado = null;
+            becaAlumno = "";
+            tipoBecaAlumno = "";
+            modAdeudos.setRowCount(0);
+            modAPagar.setRowCount(0);
+            modInstr.setRowCount(0);
+            rbOtros.setSelected(true);
+            cmbPlan.setEnabled(false);
+            cmbPlan.removeAllItems();
+            cmbConcepto.removeAllItems();
+            actualizarTotales.run();
+        };
+
         // Buscador de Alumno / Matrícula
         pnlTop.add(new JLabel("Matrícula")).setBounds(15, 45, 70, 25);
         JTextField txtMat = new JTextField();
@@ -381,6 +670,8 @@ private String usuarioLogueado = "Admin";
         txtNombreAlum.setBounds(200, 45, 120, 25);
         txtNombreAlum.setEditable(false);
         txtNombreAlum.setBackground(new Color(240, 240, 240));
+        java.util.function.Supplier<String> contextoActual = () -> txtMat.getText().trim() + "|"
+                + cmbCia.getSelectedItem() + "|" + cmbCC.getSelectedItem() + "|" + txtCiclo.getText().trim();
 
         java.util.function.Consumer<Object[]> onMatSelect = (rowData) -> {
             String matriculaSel = rowData[0].toString();
@@ -390,6 +681,7 @@ private String usuarioLogueado = "Admin";
             txtNombreAlum.setText((paterno + " " + materno + " " + nombre).trim());
 
             totalCobrado = 0.0;
+            limpiarAlumno.run();
 
             try (Connection con = new ConDB().Conectar()) {
                 if (con != null) {
@@ -426,6 +718,8 @@ private String usuarioLogueado = "Admin";
                         String cBeca = rs.getString("CBECA");
                         String tBeca = rs.getString("TBECA");
                         if (cBeca != null && !cBeca.trim().isEmpty()) {
+                            becaAlumno = cBeca.trim();
+                            tipoBecaAlumno = tBeca != null ? tBeca.trim() : "";
                             txtCodBeca.setText(cBeca);
                             if ("C".equalsIgnoreCase(tBeca)) rbBecaConv.setSelected(true);
                             else rbBecaSi.setSelected(true);
@@ -436,11 +730,8 @@ private String usuarioLogueado = "Admin";
                     }
                     rs.close(); ps.close();
 
-                    modAdeudos.setRowCount(0);
-                    modAPagar.setRowCount(0);
-                    modInstr.setRowCount(0);
-
-                    String sqlCalu = "SELECT NCPTO,DCPTO,IMPTMN,IPAGMN,IPENMN,IDCPT,FVEN,CESC,TCONT " +
+                    String sqlCalu = "SELECT NCPTO,DCPTO,IMPTMN,IPAGMN,IPENMN,IDCPT,FVEN,CESC,TCONT,TCPTO,CUNIMN,CANT," +
+                                     "PBEC,IBECMN,PDSC,IDSCMN,PREC,IRECMN,FVINI " +
                                      "FROM tescalu WHERE CIA=? AND CC=? AND CESC=? AND MAT=? " +
                                      "AND IPENMN>0 AND COALESCE(MCAN,'')='' ORDER BY FVEN,IDCPT";
                     PreparedStatement psCalu = con.prepareStatement(sqlCalu);
@@ -450,27 +741,54 @@ private String usuarioLogueado = "Admin";
                     psCalu.setString(4, matriculaSel);
                     ResultSet rsCalu = psCalu.executeQuery();
 
-                    double sumaTotalAdeudo = 0.0;
                     DecimalFormat df = new DecimalFormat("#,##0.00");
 
                     while (rsCalu.next()) {
-                        Object[] fila = new Object[9];
+                        Object[] fila = new Object[COLUMNAS_CONCEPTO.length];
                         fila[0] = rsCalu.getString("NCPTO");
                         fila[1] = rsCalu.getString("DCPTO");
                         fila[2] = df.format(rsCalu.getDouble("IMPTMN"));
                         fila[3] = df.format(rsCalu.getDouble("IPAGMN"));
-                        double saldo = rsCalu.getDouble("IPENMN");
-                        fila[4] = df.format(saldo);
+                        fila[4] = df.format(rsCalu.getDouble("IPENMN"));
                         fila[5] = rsCalu.getString("IDCPT");
                         fila[6] = rsCalu.getString("FVEN");
                         fila[7] = rsCalu.getString("CESC");
                         fila[8] = rsCalu.getString("TCONT");
-
-                        sumaTotalAdeudo += saldo;
+                        String[] detalle = {"CUNIMN", "CANT", "PBEC", "IBECMN", "PDSC", "IDSCMN", "PREC", "IRECMN"};
+                        for (int i = 0; i < detalle.length; i++) fila[9 + i] = df.format(rsCalu.getDouble(detalle[i]));
+                        fila[17] = rsCalu.getString("TCPTO");
+                        fila[18] = rsCalu.getString("FVINI");
                         modAdeudos.addRow(fila);
                     }
-                    txtTotalAdeudo.setText(df.format(sumaTotalAdeudo));
+                    actualizarTotales.run();
                     rsCalu.close(); psCalu.close();
+
+                    // Saldo a favor y condonación no son cargos que se puedan cobrar.
+                    try (PreparedStatement psCpt = con.prepareStatement("SELECT NCPTO,DCPTO,TCPTO,TCONT,CUNI,APLDSC,APLBEC,APLREC "
+                            + "FROM tescpto WHERE CIA=? AND CC=? AND COALESCE(TCPTO,'') NOT IN ('S','D') ORDER BY NCPTO")) {
+                        psCpt.setString(1, ciaSeleccionada);
+                        psCpt.setString(2, cmbCC.getSelectedItem().toString());
+                        try (ResultSet rsCpt = psCpt.executeQuery()) {
+                            while (rsCpt.next()) cmbConcepto.addItem(new ConceptoCatalogo(rsCpt.getString("NCPTO"),
+                                    rsCpt.getString("DCPTO"), rsCpt.getString("TCPTO"),
+                                    "P".equalsIgnoreCase(rsCpt.getString("TCONT")) ? "P" : "O", rsCpt.getDouble("CUNI"),
+                                    "S".equalsIgnoreCase(rsCpt.getString("APLDSC")), "S".equalsIgnoreCase(rsCpt.getString("APLBEC")),
+                                    "S".equalsIgnoreCase(rsCpt.getString("APLREC"))));
+                        }
+                    }
+                    cmbConcepto.setSelectedIndex(-1);
+                    try (PreparedStatement psPlan = con.prepareStatement("SELECT d.CGPO,COALESCE(MAX(h.DGPO),'') FROM tesgpde d "
+                            + "LEFT JOIN tesgpge h ON h.CIA=d.CIA AND h.CC=d.CC AND h.CESC=d.CESC AND h.TGPO=d.TGPO AND h.CGPO=d.CGPO "
+                            + "WHERE d.CIA=? AND d.CC=? AND d.CESC=? AND d.TGPO='I' GROUP BY d.CGPO ORDER BY d.CGPO")) {
+                        psPlan.setString(1, ciaSeleccionada);
+                        psPlan.setString(2, cmbCC.getSelectedItem().toString());
+                        psPlan.setString(3, txtCiclo.getText().trim());
+                        try (ResultSet rsPlan = psPlan.executeQuery()) {
+                            while (rsPlan.next()) cmbPlan.addItem(new PlanInscripcion(rsPlan.getString(1), rsPlan.getString(2)));
+                        }
+                    }
+                    cmbPlan.setSelectedIndex(-1);
+                    contextoCargado = contextoActual.get();
                 }
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(this, "Error al cargar adeudos: " + ex.getMessage());
@@ -494,16 +812,14 @@ private String usuarioLogueado = "Admin";
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 if (evt.getClickCount() == 2) {
                     int row = tblAdeudos.getSelectedRow();
-                    if (row != -1) {
-                        Object[] fila = new Object[tblAdeudos.getColumnCount()];
-                        for (int i = 0; i < fila.length; i++) fila[i] = tblAdeudos.getValueAt(row, i);
+                    if (row == -1) return;
+                    Object[] fila = fila(modAdeudos, row);
+                    if (importe(fila[4]) <= 0) {
+                        avisar(fila[1] + " no tiene importe por cobrar.");
+                    } else if (!faltaColegiaturaAnterior(modAdeudos, fila)) {
                         modAPagar.addRow(fila);
                         modAdeudos.removeRow(row);
-
-                        DecimalFormat df = new DecimalFormat("#,##0.00");
-                        double total = sumarImportes(modAPagar, 4);
-                        txtTotalPagarTab1.setText(df.format(total));
-                        txtTotalPagarTab2.setText(df.format(total));
+                        actualizarTotales.run();
                     }
                 }
             }
@@ -514,16 +830,15 @@ private String usuarioLogueado = "Admin";
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 if (evt.getClickCount() == 2) {
                     int row = tblAPagar.getSelectedRow();
-                    if (row != -1) {
-                        Object[] fila = new Object[tblAPagar.getColumnCount()];
-                        for (int i = 0; i < fila.length; i++) fila[i] = tblAPagar.getValueAt(row, i);
-                        modAdeudos.addRow(fila);
-                        modAPagar.removeRow(row);
-                        DecimalFormat df = new DecimalFormat("#,##0.00");
-                        double total = sumarImportes(modAPagar, 4);
-                        txtTotalPagarTab1.setText(df.format(total));
-                        txtTotalPagarTab2.setText(df.format(total));
+                    if (row == -1) return;
+                    if (chkAnualidad.isSelected() && esColegiatura(modAPagar.getValueAt(row, 17))) {
+                        desmarcarAnualidad.run();
+                        avisar("Se quitó el descuento por anualidad: solo aplica al pagar todas las colegiaturas.");
                     }
+                    // Lo capturado a mano no es un adeudo: al quitarlo solo se descarta.
+                    if (!NUEVO.equals(modAPagar.getValueAt(row, 5))) modAdeudos.addRow(fila(modAPagar, row));
+                    modAPagar.removeRow(row);
+                    actualizarTotales.run();
                 }
             }
         });
@@ -535,24 +850,328 @@ private String usuarioLogueado = "Admin";
         pnlConceptos.setBackground(Color.WHITE);
 
         JTabbedPane subTabAdeudos = new JTabbedPane();
-        subTabAdeudos.setBounds(10, 10, 860, 440);
+        subTabAdeudos.setBounds(10, 70, 860, 390);
+
+        JPanel pnlPrograma = new JPanel(null);
+        pnlPrograma.setBorder(BorderFactory.createTitledBorder("Programa Pagos"));
+        pnlPrograma.setBounds(10, 5, 350, 60);
+        ButtonGroup bgPrograma = new ButtonGroup();
+        bgPrograma.add(rbOtros);
+        bgPrograma.add(rbInscripcion);
+        rbOtros.setBounds(10, 22, 65, 25);
+        rbInscripcion.setBounds(75, 22, 95, 25);
+        cmbPlan.setBounds(170, 22, 170, 25);
+        cmbPlan.setEnabled(false);
+        cmbPlan.setName("planInscripcion");
+        pnlPrograma.add(rbOtros);
+        pnlPrograma.add(rbInscripcion);
+        pnlPrograma.add(cmbPlan);
+        pnlConceptos.add(pnlPrograma);
+
+        JPanel pnlBeca = new JPanel(null);
+        pnlBeca.setBorder(BorderFactory.createTitledBorder("Aplica Beca/Convenio"));
+        pnlBeca.setBounds(365, 5, 315, 60);
+        rbBecaNo.setBounds(10, 22, 45, 25);
+        rbBecaSi.setBounds(55, 22, 60, 25);
+        rbBecaConv.setBounds(115, 22, 90, 25);
+        txtCodBeca.setBounds(210, 22, 95, 25);
+        txtCodBeca.setToolTipText("La beca o convenio se asigna en el Catálogo de Alumnos");
+        pnlBeca.add(rbBecaNo);
+        pnlBeca.add(rbBecaSi);
+        pnlBeca.add(rbBecaConv);
+        pnlBeca.add(txtCodBeca);
+        pnlConceptos.add(pnlBeca);
+
+        // Los recibos se guardan siempre en pesos; se muestra para que el cajero lo confirme.
+        JPanel pnlMoneda = new JPanel(null);
+        pnlMoneda.setBorder(BorderFactory.createTitledBorder("Moneda / Tipo Cambio"));
+        pnlMoneda.setBounds(685, 5, 185, 60);
+        JTextField txtMoneda = new JTextField("MXP");
+        txtMoneda.setEditable(false);
+        txtMoneda.setBounds(10, 22, 60, 25);
+        JTextField txtTipoCambio = new JTextField("1.0000");
+        txtTipoCambio.setEditable(false);
+        txtTipoCambio.setHorizontalAlignment(JTextField.RIGHT);
+        txtTipoCambio.setBounds(80, 22, 95, 25);
+        pnlMoneda.add(txtMoneda);
+        pnlMoneda.add(txtTipoCambio);
+        pnlConceptos.add(pnlMoneda);
+
+        Runnable quitarPlan = () -> {
+            desmarcarAnualidad.run();
+            for (DefaultTableModel modelo : List.of(modAdeudos, modAPagar))
+                for (int i = modelo.getRowCount() - 1; i >= 0; i--)
+                    if (PLAN.equals(modelo.getValueAt(i, 5))) modelo.removeRow(i);
+            actualizarTotales.run();
+        };
+        rbOtros.addActionListener(e -> {
+            cmbPlan.setEnabled(false);
+            cmbPlan.setSelectedIndex(-1);
+            quitarPlan.run();
+        });
+        rbInscripcion.addActionListener(e -> {
+            String motivo = null;
+            if (contextoCargado == null || !contextoCargado.equals(contextoActual.get())) {
+                motivo = "Primero selecciona al alumno.";
+            } else {
+                try (Connection con = new ConDB().Conectar()) {
+                    if (con == null) motivo = "No hay conexión con la base de datos.";
+                    else if (tieneCargoEscolar(con, cmbCia.getSelectedItem().toString(), txtCiclo.getText().trim(),
+                            txtMat.getText().trim(), ""))
+                        motivo = "El alumno ya tiene su inscripción y colegiaturas de este ciclo.\nCóbralas desde Adeudos.";
+                } catch (Exception ex) {
+                    motivo = "Error al revisar los cargos: " + ex.getMessage();
+                }
+            }
+            cmbPlan.setEnabled(motivo == null);
+            if (motivo != null) {
+                rbOtros.setSelected(true);
+                avisar(motivo);
+            }
+        });
+        cmbPlan.addActionListener(e -> {
+            if (!cmbPlan.isEnabled() || !(cmbPlan.getSelectedItem() instanceof PlanInscripcion plan)) return;
+            quitarPlan.run();
+            try (Connection con = new ConDB().Conectar()) {
+                if (con == null) return;
+                double beca = Catalogo_Alumnos.porcentajeBeca(con, becaAlumno, "C");
+                try (PreparedStatement ps = con.prepareStatement("SELECT g.NCPTO,g.TCPTO,g.DCPTO,g.IMPTE,g.PDSC,g.FVINI,g.FVFIN,"
+                        + "c.DCPTO AS DESC_REAL,c.CUNI,c.TCONT FROM tesgpde g INNER JOIN tescpto c "
+                        + "ON g.CIA=c.CIA AND g.CC=c.CC AND g.NCPTO=c.NCPTO "
+                        + "WHERE g.CIA=? AND g.CC=? AND g.CESC=? AND g.TGPO='I' AND g.CGPO=? ORDER BY g.SEC")) {
+                    ps.setString(1, cmbCia.getSelectedItem().toString());
+                    ps.setString(2, cmbCC.getSelectedItem().toString());
+                    ps.setString(3, txtCiclo.getText().trim());
+                    ps.setString(4, plan.clave());
+                    try (ResultSet rs = ps.executeQuery()) {
+                        while (rs.next()) {
+                            String real = rs.getString("DESC_REAL");
+                            modAdeudos.addRow(filaNueva(PLAN, rs.getString("NCPTO"),
+                                    real != null && !real.isBlank() ? real : rs.getString("DCPTO"), rs.getString("TCPTO"),
+                                    "P".equalsIgnoreCase(rs.getString("TCONT")) ? "P" : "O",
+                                    rs.getDouble("IMPTE") > 0 ? rs.getDouble("IMPTE") : rs.getDouble("CUNI"), 1,
+                                    esColegiatura(rs.getString("TCPTO")) ? beca : 0, rs.getDouble("PDSC"), 0,
+                                    rs.getString("FVINI"), rs.getString("FVFIN"), txtCiclo.getText().trim()));
+                        }
+                    }
+                }
+                subTabAdeudos.setSelectedIndex(0);
+            } catch (Exception ex) {
+                quitarPlan.run();
+                avisar("Error al cargar el plan: " + ex.getMessage());
+            }
+            actualizarTotales.run();
+        });
 
         JPanel pnlAdeudos = new JPanel(null);
         pnlAdeudos.setBackground(Color.WHITE);
         pnlAdeudos.setBorder(BorderFactory.createTitledBorder("Adeudos Pendientes (Doble clic para pagar)"));
         JScrollPane scrollAdeudos = new JScrollPane(tblAdeudos);
-        scrollAdeudos.setBounds(15, 25, 825, 330);
+        scrollAdeudos.setBounds(15, 25, 825, 280);
         pnlAdeudos.add(scrollAdeudos);
-        pnlAdeudos.add(new JLabel("Total Adeudo:")).setBounds(650, 365, 80, 25);
+        pnlAdeudos.add(new JLabel("Total Adeudo:")).setBounds(645, 315, 90, 25);
         pnlAdeudos.add(txtTotalAdeudo);
 
         JPanel pnlAPagar = new JPanel(null);
         pnlAPagar.setBackground(Color.WHITE);
         pnlAPagar.setBorder(BorderFactory.createTitledBorder("Conceptos a Liquidar en este Recibo"));
         JScrollPane scrollAPagar = new JScrollPane(tblAPagar);
-        scrollAPagar.setBounds(15, 25, 825, 330);
+        scrollAPagar.setBounds(15, 130, 825, 175);
+
+        // Captura de un concepto que no está entre los adeudos del alumno.
+        JTextField txtDescripcion = new JTextField();
+        JTextField txtTotalConcepto = new JTextField("0.00");
+        txtTotalConcepto.setEditable(false);
+        txtTotalConcepto.setHorizontalAlignment(JTextField.RIGHT);
+        com.toedter.calendar.JDateChooser txtFecInicio = new com.toedter.calendar.JDateChooser(new Date(), "dd/MM/yyyy");
+        com.toedter.calendar.JDateChooser txtFecVence = new com.toedter.calendar.JDateChooser(new Date(), "dd/MM/yyyy");
+        // Costo, cantidad, % beca, % descuento y % recargo.
+        JTextField[] txtCaptura = new JTextField[5];
+        for (int i = 0; i < txtCaptura.length; i++) {
+            txtCaptura[i] = new JTextField("0.00");
+            txtCaptura[i].setHorizontalAlignment(JTextField.RIGHT);
+        }
+        JButton btnAgregarConcepto = new JButton("OK");
+        btnAgregarConcepto.setToolTipText("Agregar el concepto al recibo");
+        String[] etiquetasCaptura = {"Concepto", "F. Inicio", "F. Venc.", "Costo Uni.", "Cantidad", "% Beca", "% Desc.", "% Rec."};
+        java.awt.Component[] camposCaptura = {cmbConcepto, txtFecInicio, txtFecVence,
+            txtCaptura[0], txtCaptura[1], txtCaptura[2], txtCaptura[3], txtCaptura[4]};
+        int[] anchosCaptura = {235, 115, 115, 75, 60, 60, 60, 60};
+        for (int i = 0, x = 15; i < camposCaptura.length; x += anchosCaptura[i++] + 6) {
+            pnlAPagar.add(new JLabel(etiquetasCaptura[i])).setBounds(x, 20, anchosCaptura[i], 18);
+            pnlAPagar.add(camposCaptura[i]).setBounds(x, 38, anchosCaptura[i], 25);
+        }
+        pnlAPagar.add(new JLabel("Descripción")).setBounds(15, 66, 235, 18);
+        pnlAPagar.add(txtDescripcion).setBounds(15, 84, 477, 25);
+        pnlAPagar.add(new JLabel("Total")).setBounds(499, 66, 75, 18);
+        pnlAPagar.add(txtTotalConcepto).setBounds(499, 84, 141, 25);
+        pnlAPagar.add(btnAgregarConcepto).setBounds(646, 84, 60, 25);
+        pnlAPagar.add(chkAnualidad).setBounds(712, 84, 130, 25);
+        chkAnualidad.addActionListener(e -> {
+            if (!chkAnualidad.isSelected()) {
+                desmarcarAnualidad.run();
+                return;
+            }
+            chkAnualidad.setSelected(false);
+            if (contextoCargado == null || !contextoCargado.equals(contextoActual.get())) {
+                avisar("Primero selecciona al alumno.");
+                return;
+            }
+            int colegiaturas = 0;
+            int guardadas = 0;
+            for (DefaultTableModel modelo : List.of(modAdeudos, modAPagar)) {
+                for (int i = 0; i < modelo.getRowCount(); i++) {
+                    if (!esColegiatura(modelo.getValueAt(i, 17)) || importe(modelo.getValueAt(i, 4)) <= 0) continue;
+                    if (importe(modelo.getValueAt(i, 14)) > 0) {
+                        avisar(modelo.getValueAt(i, 1) + " ya tiene otro descuento; no se puede aplicar la anualidad.");
+                        return;
+                    }
+                    colegiaturas++;
+                    if (!esCargoNuevo(modelo.getValueAt(i, 5))) guardadas++;
+                }
+            }
+            try (Connection con = new ConDB().Conectar()) {
+                if (con == null) return;
+                int sinPagar = colegiaturasSinPagar(con, cmbCia.getSelectedItem().toString(),
+                        txtCiclo.getText().trim(), txtMat.getText().trim());
+                if (sinPagar == -1) {
+                    avisar("El alumno ya pagó alguna colegiatura de este ciclo.\n"
+                            + "La anualidad solo aplica al pagar todo el ciclo escolar.");
+                    return;
+                }
+                if (colegiaturas == 0) {
+                    avisar("El alumno no tiene colegiaturas por pagar en este ciclo.");
+                    return;
+                }
+                if (sinPagar != guardadas) {
+                    avisar("Los adeudos cambiaron. Vuelve a seleccionar al alumno.");
+                    return;
+                }
+            } catch (SQLException ex) {
+                avisar("Error al revisar las colegiaturas: " + ex.getMessage());
+                return;
+            }
+            for (int i = 0; i < modAdeudos.getRowCount(); ) {
+                if (esColegiatura(modAdeudos.getValueAt(i, 17)) && importe(modAdeudos.getValueAt(i, 4)) > 0) {
+                    modAPagar.addRow(fila(modAdeudos, i));
+                    modAdeudos.removeRow(i);
+                } else i++;
+            }
+            descontarAnualidad(modAPagar);
+            chkAnualidad.setSelected(true);
+            actualizarTotales.run();
+        });
+
+        java.util.function.Supplier<Object[]> conceptoCapturado = () -> {
+            ConceptoCatalogo cpt = (ConceptoCatalogo) cmbConcepto.getSelectedItem();
+            SimpleDateFormat sql = new SimpleDateFormat("yyyy-MM-dd");
+            return filaNueva(NUEVO, cpt.clave(), txtDescripcion.getText().trim(), cpt.tipo(), cpt.tcont(),
+                    importe(txtCaptura[0].getText()), importe(txtCaptura[1].getText()), importe(txtCaptura[2].getText()),
+                    importe(txtCaptura[3].getText()), importe(txtCaptura[4].getText()),
+                    sql.format(txtFecInicio.getDate()), sql.format(txtFecVence.getDate()), txtCiclo.getText().trim());
+        };
+        Runnable calcularConcepto = () -> {
+            String total = "0.00";
+            try {
+                if (cmbConcepto.getSelectedItem() != null && txtFecInicio.getDate() != null && txtFecVence.getDate() != null)
+                    total = conceptoCapturado.get()[4].toString();
+            } catch (IllegalArgumentException incompleto) {
+                // Mientras se escribe, el importe puede estar incompleto; OK muestra el motivo.
+            }
+            txtTotalConcepto.setText(total);
+        };
+        for (JTextField campo : txtCaptura) campo.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e) { calcularConcepto.run(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e) { calcularConcepto.run(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e) { calcularConcepto.run(); }
+        });
+        cmbConcepto.addActionListener(e -> {
+            ConceptoCatalogo cpt = (ConceptoCatalogo) cmbConcepto.getSelectedItem();
+            double beca = 0;
+            if (cpt != null && cpt.aplicaBeca() && !becaAlumno.isEmpty()) {
+                try (Connection con = new ConDB().Conectar()) {
+                    if (con != null) beca = Catalogo_Alumnos.porcentajeBeca(con, becaAlumno, cpt.tipo());
+                } catch (SQLException ex) {
+                    avisar("No se pudo consultar la beca: " + ex.getMessage());
+                }
+            }
+            DecimalFormat df = new DecimalFormat("0.00");
+            txtDescripcion.setText(cpt == null ? "" : cpt.descripcion());
+            txtCaptura[0].setText(df.format(cpt == null ? 0 : cpt.costo()));
+            txtCaptura[1].setText(cpt == null ? "0" : "1");
+            txtCaptura[2].setText(df.format(beca));
+            txtCaptura[3].setText("0.00");
+            txtCaptura[4].setText("0.00");
+            // La beca es la del alumno; solo se cambia en su catálogo.
+            txtCaptura[2].setEditable(false);
+            txtCaptura[3].setEditable(cpt != null && cpt.aplicaDescuento());
+            txtCaptura[4].setEditable(cpt != null && cpt.aplicaRecargo());
+        });
+        btnAgregarConcepto.addActionListener(e -> {
+            if (contextoCargado == null || !contextoCargado.equals(contextoActual.get())) {
+                avisar("Primero selecciona al alumno.");
+                return;
+            }
+            if (!(cmbConcepto.getSelectedItem() instanceof ConceptoCatalogo cpt)) {
+                avisar("Selecciona el concepto.");
+                return;
+            }
+            String descripcion = txtDescripcion.getText().trim();
+            if (descripcion.isEmpty() || descripcion.length() > 50) {
+                avisar("La descripción es obligatoria y admite hasta 50 caracteres.");
+                return;
+            }
+            if (txtFecInicio.getDate() == null || txtFecVence.getDate() == null) {
+                avisar("Indica las fechas de inicio y vencimiento.");
+                return;
+            }
+            Object[] fila;
+            try {
+                fila = conceptoCapturado.get();
+            } catch (NumberFormatException ex) {
+                avisar("Revisa los importes y porcentajes.");
+                return;
+            } catch (IllegalArgumentException ex) {
+                avisar(ex.getMessage());
+                return;
+            }
+            if (importe(fila[4]) <= 0) {
+                avisar("El total del concepto debe ser mayor que cero.");
+                return;
+            }
+            if (esColegiatura(cpt.tipo()) || "I".equalsIgnoreCase(cpt.tipo())) {
+                boolean repetido = false;
+                for (DefaultTableModel modelo : List.of(modAdeudos, modAPagar))
+                    for (int i = 0; i < modelo.getRowCount(); i++) repetido |= cpt.clave().equals(modelo.getValueAt(i, 0));
+                try (Connection con = new ConDB().Conectar()) {
+                    if (con == null) return;
+                    repetido |= tieneCargoEscolar(con, cmbCia.getSelectedItem().toString(), txtCiclo.getText().trim(),
+                            txtMat.getText().trim(), cpt.clave());
+                } catch (SQLException ex) {
+                    avisar("Error al revisar los cargos: " + ex.getMessage());
+                    return;
+                }
+                if (repetido) {
+                    avisar("El alumno ya tiene el cargo " + cpt + " en este ciclo.");
+                    return;
+                }
+            }
+            if (faltaColegiaturaAnterior(modAdeudos, fila)) return;
+            if (chkAnualidad.isSelected() && esColegiatura(cpt.tipo())) {
+                desmarcarAnualidad.run();
+                avisar("Vuelve a marcar Anualidad para incluir la colegiatura agregada.");
+            }
+            modAPagar.addRow(fila);
+            cmbConcepto.setSelectedIndex(-1);
+            actualizarTotales.run();
+        });
         pnlAPagar.add(scrollAPagar);
-        pnlAPagar.add(new JLabel("Total a Pagar:")).setBounds(650, 365, 80, 25);
+        pnlAPagar.add(new JLabel("Total a Pagar:")).setBounds(645, 315, 90, 25);
+        String[] etiquetasSumas = {"Beca:", "Descuento:", "Recargo:"};
+        for (int i = 0; i < txtSumas.length; i++) {
+            pnlAPagar.add(new JLabel(etiquetasSumas[i])).setBounds(15 + i * 195, 315, 80, 25);
+            pnlAPagar.add(txtSumas[i]).setBounds(95 + i * 195, 315, 90, 25);
+        }
         pnlAPagar.add(txtTotalPagarTab1);
 
         subTabAdeudos.addTab("Adeudos", pnlAdeudos);
@@ -572,7 +1191,7 @@ private String usuarioLogueado = "Admin";
         JTable tblResumenPago = new JTable(modAPagar);
         tblResumenPago.setName("resumenConceptosPago");
         // El resumen comparte importes; las claves internas siguen en el modelo del cobro.
-        for (int i = 8; i >= 5; i--) tblResumenPago.removeColumn(tblResumenPago.getColumnModel().getColumn(i));
+        for (int i = COLUMNAS_CONCEPTO.length - 1; i >= 5; i--) tblResumenPago.removeColumn(tblResumenPago.getColumnModel().getColumn(i));
         tblResumenPago.getColumnModel().getColumn(1).setPreferredWidth(300);
         JScrollPane scrollResumenPago = new JScrollPane(tblResumenPago);
         scrollResumenPago.setColumnHeaderView(tblResumenPago.getTableHeader());
@@ -794,15 +1413,10 @@ private String usuarioLogueado = "Admin";
             txtGrupo.setText("");
             txtCodBeca.setText("");
             rbBecaNo.setSelected(true);
-            modAdeudos.setRowCount(0);
-            modAPagar.setRowCount(0);
-            modInstr.setRowCount(0);
+            limpiarAlumno.run();
             listaConceptosCobrados.clear();
             listaPagosCobrados.clear();
             totalCobrado = 0.0;
-            txtTotalAdeudo.setText("0.00");
-            txtTotalPagarTab1.setText("0.00");
-            txtTotalPagarTab2.setText("0.00");
             txtTotalInstr.setText("0.00");
             txtSaldoInstr.setText("0.00");
             txtImportePago.setText("0.00");
@@ -819,9 +1433,6 @@ private String usuarioLogueado = "Admin";
                 return;
             }
 
-            PrinterJob job = PrinterJob.getPrinterJob();
-            job.setJobName("Recibo " + numRecibo + " " + tipoReciboGenerado);
-
             SimpleDateFormat sdfFecha = new SimpleDateFormat("dd/MM/yyyy");
             SimpleDateFormat sdfHora = new SimpleDateFormat("HH:mm:ss");
             String fechaHoy = sdfFecha.format(new Date());
@@ -835,7 +1446,7 @@ private String usuarioLogueado = "Admin";
             String grado = txtGrado.getText().trim();
             String grupo = txtGrupo.getText().trim();
 
-            job.setPrintable((g, pf, pageIndex) -> {
+            java.awt.print.Printable documento = (g, pf, pageIndex) -> {
                 if (pageIndex > 0) return Printable.NO_SUCH_PAGE;
 
                 Graphics2D g2d = (Graphics2D) g;
@@ -959,16 +1570,21 @@ private String usuarioLogueado = "Admin";
                 }
 
                 return Printable.PAGE_EXISTS;
-            });
+            };
 
-            if (job.printDialog()) {
-                try {
-                    job.print();
-                    JOptionPane.showMessageDialog(this, "Recibo enviado a la impresora con éxito.", "Éxito", JOptionPane.INFORMATION_MESSAGE);
-                } catch (Exception exP) {
-                    JOptionPane.showMessageDialog(this, "Error al imprimir: " + exP.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                }
+            javax.swing.table.DefaultTableModel datos = new javax.swing.table.DefaultTableModel(new String[]{
+                "Recibo", "Tipo", "Fecha", "Matrícula", "Alumno", "Concepto", "Descripción", "Vencimiento",
+                "Importe", "Pagado", "Descuento", "% Beca", "% Recargo", "Pago", "Saldo"}, 0);
+            for (ConceptoImpresion ci : listaConceptosCobrados) {
+                datos.addRow(new Object[]{numRecibo, tipoReciboGenerado, fechaHoy, matricula, alumno, ci.ncpto, ci.dcpto, ci.fven,
+                    ci.importe, ci.pagadoPrev, ci.desc, ci.pBeca, ci.pRec, ci.pago, ci.saldo});
             }
+            datos.addRow(new Object[0]);
+            datos.addRow(new Object[]{"Forma de pago", "Banco", "Referencia", "Fecha", "Importe"});
+            for (PagoImpresion pi : listaPagosCobrados) {
+                datos.addRow(new Object[]{pi.formaPago, pi.banco, pi.referencia, pi.fecha, pi.importe});
+            }
+            VentanaImpresion.mostrar(this, "Recibo " + numRecibo + " " + tipoReciboGenerado, documento, datos);
         });
 
         // ==========================================
@@ -977,6 +1593,9 @@ private String usuarioLogueado = "Admin";
         btnAceptarCobro.addActionListener(e -> {
             Connection con = null;
             String bloqueoFolio = null;
+            record CargoInsertado(DefaultTableModel modelo, int fila, Object marca, int id) { }
+            List<CargoInsertado> insertados = new ArrayList<>();
+            List<Integer> conAnualidad = new ArrayList<>();
             try {
                 double totalSeleccionado = sumarImportes(modAPagar, 4);
                 double totalInstrumentos = sumarImportes(modInstr, 7);
@@ -999,6 +1618,15 @@ private String usuarioLogueado = "Admin";
 
                 if (modInstr.getRowCount() == 0) {
                     JOptionPane.showMessageDialog(this, "Debe registrar al menos un método de pago.", "Atención", JOptionPane.WARNING_MESSAGE);
+                    return;
+                }
+
+                // Se revisa otra vez: pudo retirarse un mes anterior después de elegir los siguientes.
+                for (int i = 0; i < modAPagar.getRowCount(); i++) {
+                    if (faltaColegiaturaAnterior(modAdeudos, fila(modAPagar, i))) return;
+                }
+                if (contextoCargado == null || !contextoCargado.equals(contextoActual.get())) {
+                    avisar("Los datos del alumno cambiaron. Vuelve a seleccionarlo antes de cobrar.");
                     return;
                 }
 
@@ -1062,6 +1690,37 @@ private String usuarioLogueado = "Admin";
                 rsNrec.close(); psNrec.close();
 
                 String nrecStr = String.valueOf(numReciboVal);
+
+                // Los conceptos capturados y todo el plan se guardan como adeudos antes de cobrarlos.
+                boolean conPlan = false;
+                for (DefaultTableModel modelo : List.of(modAPagar, modAdeudos))
+                    for (int i = 0; i < modelo.getRowCount(); i++) conPlan |= PLAN.equals(modelo.getValueAt(i, 5));
+                if (conPlan && tieneCargoEscolar(con, cia, ciclo, matricula, ""))
+                    throw new SQLException("El alumno ya tiene inscripción o colegiaturas. Vuelve a seleccionarlo.");
+                for (DefaultTableModel modelo : List.of(modAPagar, modAdeudos)) {
+                    for (int i = 0; i < modelo.getRowCount(); i++) {
+                        Object marca = modelo.getValueAt(i, 5);
+                        if (!esCargoNuevo(marca)) continue;
+                        int id = insertarCargo(con, sinAnualidad(fila(modelo, i)), cia, cc, seccionAlumno, matricula, grado, grupo,
+                                becaAlumno, tipoBecaAlumno, ncajVal, usuarioSesionActiva);
+                        insertados.add(new CargoInsertado(modelo, i, marca, id));
+                        modelo.setValueAt(id, i, 5);
+                    }
+                }
+
+                if (chkAnualidad.isSelected()) {
+                    List<Integer> filas = new ArrayList<>();
+                    for (int i = 0; i < modAPagar.getRowCount(); i++)
+                        if (importe(modAPagar.getValueAt(i, 19)) > 0) filas.add(i);
+                    if (colegiaturasSinPagar(con, cia, ciclo, matricula) != filas.size())
+                        throw new SQLException("La anualidad requiere pagar todas las colegiaturas del ciclo. "
+                                + "Vuelve a seleccionar al alumno.");
+                    for (int i : filas) {
+                        int id = Integer.parseInt(modAPagar.getValueAt(i, 5).toString());
+                        aplicarAnualidad(con, cia, cc, ciclo, matricula, id, importe(modAPagar.getValueAt(i, 19)), usuarioSesionActiva);
+                        conAnualidad.add(id);
+                    }
+                }
 
                 // 4. Inserción de conceptos en tesralu y actualización en tescalu
                 String sqlInsRalu = "INSERT INTO tesralu (CIA, CC, SECC, PESC, TALU, CESC, GRADO, GRUPO, MAT, NOMALU, NREC, TREC, FREC, " +
@@ -1268,6 +1927,23 @@ private String usuarioLogueado = "Admin";
                     try {
                         con.rollback();
                     } catch (Exception ignored) {}
+                    // Las tablas MyISAM ignoran rollback: los cargos nuevos sin recibo se retiran aquí.
+                    for (int id : conAnualidad) {
+                        try {
+                            quitarAnualidad(con, cmbCia.getSelectedItem().toString(), cmbCC.getSelectedItem().toString(),
+                                    txtCiclo.getText().trim(), txtMat.getText().trim(), id);
+                        } catch (SQLException noRestaurado) {
+                            ex.addSuppressed(noRestaurado);
+                        }
+                    }
+                    for (CargoInsertado cargo : insertados) {
+                        try {
+                            if (retirarCargo(con, cmbCia.getSelectedItem().toString(), txtMat.getText().trim(), cargo.id()))
+                                cargo.modelo().setValueAt(cargo.marca(), cargo.fila(), 5);
+                        } catch (SQLException noRetirado) {
+                            ex.addSuppressed(noRetirado);
+                        }
+                    }
                 }
                 JOptionPane.showMessageDialog(this, "Error al procesar el cobro: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             } finally {
